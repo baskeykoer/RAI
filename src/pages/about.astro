@@ -1,0 +1,184 @@
+---
+import Base from '../layouts/Base.astro';
+import Button from '../components/Button.astro';
+import Cta from '../components/Cta.astro';
+import Frame from '../components/Frame.astro';
+import Icon from '../components/Icon.astro';
+import halaqah from '../assets/images/halaqah.jpg';
+import congregation from '../assets/images/congregation.jpg';
+import outreach from '../assets/images/outreach.jpg';
+import { routes } from '../data/site';
+
+const photos = [
+  { side: 'left', image: halaqah, alt: 'Sisters sitting together on a mosque carpet, talking and smiling' },
+  { side: 'middle', image: congregation, alt: 'A large gathering of women seated in a mosque' },
+  { side: 'right', image: outreach, alt: 'A sister handing a food parcel to an older woman' },
+];
+
+/** Give a box an `image` (and `alt`) to replace its colour with a photo. */
+const collage = [
+  { area: 'a', background: '#f8d8d8' },
+  { area: 'b', background: '#ffe7a5' },
+  { area: 'c', background: '#ccf6c5' },
+  { area: 'd', background: '#c3ecf6' },
+];
+
+const beliefs = [
+  ['favourite', 'Faith comes first.'],
+  ['users', 'Sisterhood makes us stronger.'],
+  ['book', 'Knowledge should inspire action.'],
+  ['hand', 'No act of kindness is too small.'],
+  ['shield', 'Trust is an Amānah.'],
+  ['plant', 'Goodness grows when shared.'],
+] as const;
+---
+
+<Base title="About us">
+  <section class="hero container">
+    <span class="tag" data-intro>About Us</span>
+    <h1 class="display" data-intro>Learn, grow and serve together</h1>
+  </section>
+
+  <div class="photos" data-fan="380">
+    {photos.map(({ side, image, alt }) => (
+      <div class={side} data-side={side}>
+        <Frame image={image} alt={alt} border={3.4} corner={26} sizes="(max-width: 720px) 45vw, 394px" eager />
+      </div>
+    ))}
+  </div>
+
+  <section class="text">
+    <div data-reveal>
+      <h2 class="heading">Our Story</h2>
+      <p>Rawdatul Akhawat Initiative was founded on a simple belief: goodness grows when we grow together.</p>
+      <p>We believe every sister deserves a safe and supportive space to learn, strengthen her relationship with Allah, and build meaningful connections with others who share her values.</p>
+      <p>But our purpose extends beyond sisterhood. We recognise that the knowledge we gain, the bonds we build, and the faith we nurture should inspire us to serve others.<br />Through beneficial gatherings, Islamic learning, meaningful sisterhood and humanitarian initiatives, we are building a community where personal growth becomes a means of collective goodness.</p>
+      <p>We are not just growing for ourselves. We are growing to serve.<br />Growing together. Serving with purpose.</p>
+    </div>
+    <div class="two" data-reveal-group>
+      <div data-reveal>
+        <h2 class="heading">Our Mission</h2>
+        <p>To nurture a sisterhood rooted in faith, strengthened through beneficial knowledge, and committed to serving humanity for the sake of Allah.</p>
+      </div>
+      <div data-reveal>
+        <h2 class="heading">Our Vision</h2>
+        <p>A thriving community of Muslim women whose faith, knowledge and compassion inspire positive and lasting change in society.</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="collage" data-reveal-group>
+    {collage.map(({ area, ...frame }) => (
+      <div style={`grid-area:${area}`} data-reveal><Frame {...frame} color="#1e1e1e" border={3.6} corner={22} /></div>
+    ))}
+  </div>
+
+  <section class="text">
+    <div data-reveal>
+      <h2 class="heading">Our Work in Action</h2>
+      <p>From nurturing faith within our sisterhood to extending compassion beyond it, we are committed to making goodness a part of everyday life.</p>
+      <ul class="list">
+        <li>Creating spaces for beneficial Islamic learning and spiritual growth.</li>
+        <li>Building meaningful connections and a supportive community for sisters.</li>
+        <li>Bringing relief and hope to vulnerable households through humanitarian initiatives.</li>
+      </ul>
+      <p>And by the permission of Allah, we are only getting started.</p>
+    </div>
+    <div>
+      <h2 class="heading" data-reveal>Our Belief</h2>
+      <ul class="beliefs" data-reveal-group>
+        {beliefs.map(([icon, text]) => <li data-reveal><Icon name={icon} /><span>{text}</span></li>)}
+      </ul>
+    </div>
+  </section>
+
+  <Cta heading="Let's Do Good, Together." body={['Whether through your time, knowledge, skills or generosity, there is always a way to be part of the goodness we are building.']}>
+    <Button href={routes.involved}>Get Involved</Button>
+    <Button href={routes.campaign} variant="outline">Support Our Work</Button>
+  </Cta>
+</Base>
+
+<style>
+  .hero h1 { max-width: 631px; font-size: 80px; letter-spacing: -0.02em; }
+
+  .photos {
+    display: flex;
+    justify-content: center;
+    margin-block: 130px 134px;
+    overflow-x: clip;
+    overflow-y: visible;
+  }
+  .photos > div { width: 394px; }
+  .photos :global(.frame) { height: 348px; }
+  .left { rotate: -5.9deg; }
+  .middle { z-index: 1; margin-inline: -9px; rotate: 4.1deg; }
+  .right { z-index: 2; rotate: -6.2deg; }
+
+  .text {
+    display: grid;
+    gap: 60px;
+    max-width: calc(840px + 2 * var(--gutter));
+    margin-inline: auto;
+    padding-inline: var(--gutter);
+  }
+  .heading { margin-bottom: 12px; }
+  .text p, .list { font-size: 20px; line-height: 32px; }
+  .text p + p, .text .list + p, .text p + .list { margin-top: 32px; }
+  .list { padding-left: 30px; list-style: disc; }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+
+  .collage {
+    display: grid;
+    grid-template: 'a b b' 282px 'a c d' 282px / 492fr 319.5fr 319.5fr;
+    gap: 35px;
+    max-width: 1240px;
+    margin: 120px auto;
+    padding-inline: 20px;
+  }
+  .collage :global(.frame) { height: 100%; }
+
+  .beliefs {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    margin-top: 24px;
+  }
+  .beliefs li {
+    display: grid;
+    align-content: start;
+    gap: 14px;
+    min-height: 150px;
+    padding: 32px;
+    border-radius: 24px;
+    background: var(--cream);
+    color: var(--green);
+    font-size: 16px;
+    line-height: 24px;
+  }
+  .text + :global(.cta) { margin-top: 163px; }
+
+  @media (max-width: 1240px) {
+    .photos > div { width: 33vw; }
+    .photos :global(.frame) { height: 29vw; }
+    .collage { grid-template-rows: 22vw 22vw; padding-inline: 40px; }
+  }
+  @media (max-width: 720px) {
+    .hero h1 { font-size: clamp(42px, 12.6vw, 60px); }
+    .photos { margin-block: 56px 80px; }
+    .photos > div { flex: none; width: 47vw; }
+    .photos :global(.frame) { height: 50vw; }
+    .photos :global(.frame > i) { --s: 16px; --b: 2.4px; }
+    .middle { margin-inline: -7vw; }
+    .text { gap: 48px; }
+    .text p, .list { font-size: 18px; line-height: 29px; }
+    .text p + p, .text .list + p, .text p + .list { margin-top: 22px; }
+    .list { padding-left: 22px; }
+    .list li + li { margin-top: 8px; }
+    .two { grid-template-columns: 1fr; gap: 48px; }
+    .collage { grid-template: 'b b' 38vw 'a c' 30vw 'a d' 30vw / 1fr 1fr; gap: 24px; margin-block: 72px; padding-inline: 30px; }
+    .collage :global(.frame > i) { --s: 16px; --b: 2.6px; }
+    .beliefs { grid-template-columns: 1fr 1fr; gap: 12px; }
+    .beliefs li { min-height: 132px; padding: 22px 20px; border-radius: 20px; }
+    .text + :global(.cta) { margin-top: 82px; }
+  }
+</style>

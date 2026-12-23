@@ -1,0 +1,384 @@
+---
+import type { ImageMetadata } from 'astro';
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import Button from '../components/Button.astro';
+import Cta from '../components/Cta.astro';
+import FeaturedCampaign from '../components/FeaturedCampaign.astro';
+import Frame from '../components/Frame.astro';
+import Icon from '../components/Icon.astro';
+import Progress from '../components/Progress.astro';
+import Updates from '../components/Updates.astro';
+import { routes } from '../data/site';
+
+import portrait from '../assets/images/portrait.jpg';
+import study from '../assets/images/quran-study.jpg';
+import packing from '../assets/images/packing.jpg';
+import handsBox from '../assets/images/hands-box.jpg';
+import walking from '../assets/images/sisters-walking.jpg';
+import hall from '../assets/images/packing-hall.jpg';
+import hall2 from '../assets/images/packing-hall-2.jpg';
+import holding from '../assets/images/holding-box.jpg';
+import flatlay from '../assets/images/food-flatlay.jpg';
+import outreach from '../assets/images/outreach.jpg';
+import congregation from '../assets/images/congregation.jpg';
+import riceOil from '../assets/images/rice-oil.jpg';
+import iftar from '../assets/images/iftar.jpg';
+
+type Card = { image: ImageMetadata; alt: string } | 'bank' | 'pack' | 'volunteers';
+const photo = {
+  hands: { image: handsBox, alt: 'Hands passing a box of food at a doorway' },
+  hall: { image: hall, alt: 'Volunteers packing food in a hall lined with sacks of rice' },
+};
+const cards: Card[] = [
+  { image: portrait, alt: 'A smiling sister in a green hijab holding a box of food' },
+  'bank',
+  { image: study, alt: 'Two sisters reading the Qur’an together' },
+  { image: packing, alt: 'Hands packing dates into a box' },
+  'pack',
+  photo.hands,
+  { image: walking, alt: 'Three sisters walking together with green bags of food' },
+  photo.hall,
+  'volunteers',
+  { image: holding, alt: 'A volunteer in a cream hijab holding a box of food' },
+  photo.hands,
+  'pack',
+  photo.hall,
+];
+const faces = [portrait, outreach, congregation, study];
+
+const impact = [
+  { amount: '₦5,000', text: 'could provide a bag of rice and cooking oil for one household', image: riceOil, alt: 'A sack of rice and a bottle of cooking oil', color: '#7db78a', background: '#eef5ef' },
+  { amount: '₦15,000', text: 'could provide one family’s food pack for a week of Ramadan', image: holding, alt: 'A volunteer holding a box of food', color: '#ffad0d', background: '#f6eee5' },
+  { amount: '₦50,000', text: 'could provide iftar essentials for several families', image: iftar, alt: 'Bowls of food shared at iftar', color: '#ef57a7', background: '#fdecea' },
+  { amount: '₦100,000', text: 'could provide a full Ramadan food pack for three families', image: handsBox, alt: 'Hands passing a box of food', color: '#c252d8', background: '#fceeff', tag: '#6d227c' },
+  { amount: '₦1,000,000', text: 'could support around 33 families through the whole month', image: hall2, alt: 'Volunteers packing boxes at a long table', color: '#6dcfe8', background: '#eafbff' },
+];
+
+const steps = [
+  ['Choose the campaign', 'Read what the Ramadan Food Bank provides and who it supports.'],
+  ['Copy our bank details', 'Tap Copy next to the account number on the campaign page.'],
+  ['Transfer and share', 'Send your gift from your bank app, then share the campaign with family and friends.'],
+];
+
+const statement = ['300 families.', '30 days of Ramadan.', 'One sisterhood.'];
+---
+
+<Base title="Food on every table this Ramadan" description="Join the sisters of RAI in giving food packs to families in need. Give by bank transfer in minutes.">
+  <section class="hero container">
+    <span class="tag" data-intro>Ramadan Food Bank 2027</span>
+    <h1 class="display" data-intro>Food on every <br />table this Ramadan</h1>
+    <p data-intro>Join the sisters of RAI in giving food packs to families in need. Give by bank transfer in minutes.</p>
+    <Button href={routes.campaign} data-intro>Support the campaign</Button>
+  </section>
+
+  <div class="strip cards" tabindex="0" role="region" aria-label="Photos from the Food Bank" data-intro>
+    <ul data-drift="160">
+      {cards.map((card, i) => (
+        <li aria-hidden={i > 8 ? 'true' : undefined}>
+          {card === 'bank' ? (
+            <Frame class="card bank" background="#ef57a7" color="#550f34">
+              <p>Bank transfer only.</p>
+              <Icon name="bank" />
+              <p class="end">We never ask for card details</p>
+            </Frame>
+          ) : card === 'pack' ? (
+            <Frame class="card pack" background="var(--lemon)" color="var(--green)" border={0}>
+              <div>
+                <p class="eyebrow">What ₦15,000 does</p>
+                <strong>₦15,000</strong>
+                <p>packs a week of Ramadan food for one family.</p>
+              </div>
+              <Image src={flatlay} alt="" widths={[640, 1024]} sizes="320px" />
+            </Frame>
+          ) : card === 'volunteers' ? (
+            <Frame class="card volunteers" background="var(--green-bright)" color="#550f34">
+              <div class="faces">
+                {faces.map((face) => <Image src={face} alt="" width={144} height={144} />)}
+                <span>+32</span>
+              </div>
+              <div>
+                <h2>Packed by sisters. Delivered with dignity.</h2>
+                <p>36 RAI volunteers bring every pack to the door, so no family has to queue or ask.</p>
+              </div>
+              <div class="reach">
+                <p><strong>120 families reached</strong><span>Goal 300</span></p>
+                <div><i style="width:40%"></i></div>
+              </div>
+            </Frame>
+          ) : (
+            <Frame class="card" image={card.image} alt={card.alt} sizes="383px" eager={i > 4 && i < 9} />
+          )}
+        </li>
+      ))}
+    </ul>
+  </div>
+
+  <section class="statement container">
+    <h2 data-words>
+      {statement.map((line) => <Fragment>{line.split(' ').map((word) => <><span>{word}</span>{' '}</>)}<br /></Fragment>)}
+    </h2>
+    <p data-reveal>Our goal for 2027: ₦9,000,000 in food support, packed and delivered by RAI volunteers.</p>
+  </section>
+
+  <FeaturedCampaign eyebrow="Featured campaign" heading="Help us reach our Ramadan goal">
+    <Progress />
+    <Fragment slot="actions">
+      <Button href={routes.campaign} variant="lemon">View details</Button>
+      <Button href={routes.donate}>Donate Now</Button>
+    </Fragment>
+  </FeaturedCampaign>
+
+  <section class="section impact">
+    <div class="intro container" data-reveal>
+      <p class="eyebrow">Your impact</p>
+      <h2 class="title">What your support helps provide</h2>
+    </div>
+    <div class="strip" tabindex="0" role="region" aria-label="What each amount could provide">
+      <ul data-drift="90" data-reveal-group>
+        {impact.map(({ amount, text, image, alt, color, background, tag = color }) => (
+          <li data-reveal>
+            <Frame class="amount" color={color} background={background} border={2}>
+              <h3>{amount}</h3>
+              <p>{text}</p>
+              <span style={`border-color:${tag}`}>Estimate</span>
+              <Image src={image} alt={alt} widths={[400, 720, 1024]} sizes="360px" />
+            </Frame>
+          </li>
+        ))}
+      </ul>
+    </div>
+    <p class="note container">Figures are illustrative estimates until RAI confirms final package costs.</p>
+  </section>
+
+  <section class="giving">
+    <div class="container">
+      <div class="frame-wrap" data-reveal>
+        <Frame image={handsBox} alt="Hands passing a box of rice, beans and oil at a doorway" color="var(--pink)" border={2} corner={22} />
+      </div>
+      <div class="steps">
+        <div data-reveal>
+          <h2 class="title">Giving is simple</h2>
+          <p>No card details, no sign-up. You give straight from your own bank app.</p>
+        </div>
+        <ol data-reveal-group>
+          {steps.map(([title, text], i) => (
+            <li data-reveal>
+              <span aria-hidden="true">{i + 1}</span>
+              <div><h3>{title}</h3><p>{text}</p></div>
+            </li>
+          ))}
+        </ol>
+        <div data-reveal><Button href={routes.campaign} icon="arrow">Support the campaign</Button></div>
+      </div>
+    </div>
+  </section>
+
+  <Updates />
+
+  <Cta
+    eyebrow="Ramadan Food Bank"
+    heading="Help a family break their fast with dignity"
+    body={['Give by bank transfer in a few steps. Every contribution goes towards food packs for families in need.']}
+  >
+    <Button href={routes.campaign} icon="arrow">Support the campaign</Button>
+  </Cta>
+</Base>
+
+<style>
+  .hero h1 { font-weight: 700; letter-spacing: -0.02em; }
+  .hero .tag { margin-bottom: 8px; }
+  .hero p { max-width: 449px; margin-block: 8px 32px; }
+
+  /* Hero cards */
+  .cards { margin-top: 108px; }
+  .cards ul { gap: 52px; }
+  .cards :global(.card) {
+    width: 383px;
+    height: 457px;
+    color: #fff;
+  }
+  .cards :global(.bank) {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: center;
+    padding: 61px 51px;
+    font-size: 40px;
+    font-weight: 500;
+    line-height: 40px;
+    letter-spacing: -0.04em;
+  }
+  .cards :global(.bank p) { width: 100%; }
+  .cards :global(.bank .end) { text-align: right; }
+
+  .cards :global(.pack) {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 36px 32px 0;
+    color: var(--ink-green);
+    --b: 0px;
+  }
+  .cards :global(.pack > i) { --b: 2px; }
+  .cards :global(.pack strong) {
+    display: block;
+    margin-block: 8px;
+    font-size: 56px;
+    line-height: 60px;
+    letter-spacing: -0.02em;
+  }
+  .cards :global(.pack img) {
+    width: 100%;
+    height: 240px;
+    border-radius: 16px 16px 0 0;
+    object-fit: cover;
+  }
+
+  .cards :global(.volunteers) {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 33px 29px;
+    font-size: 16px;
+    line-height: 24px;
+  }
+  .faces { display: flex; }
+  .faces > * {
+    flex: none;
+    width: 72px;
+    height: 72px;
+    margin-right: -18px;
+    border: 4px solid var(--green-bright);
+    border-radius: 50%;
+    object-fit: cover;
+  }
+  .faces span {
+    display: grid;
+    place-items: center;
+    background: var(--lemon);
+    color: var(--ink-green);
+    font-size: 14px;
+    font-weight: 600;
+  }
+  :global(.volunteers) h2 {
+    margin-bottom: 12px;
+    font-size: 32px;
+    font-weight: 600;
+    line-height: 38px;
+    letter-spacing: -0.005em;
+    text-wrap: wrap;
+  }
+  :global(.volunteers) p { color: #d5e6d8; }
+  .reach p { display: flex; justify-content: space-between; margin-bottom: 10px; font-size: 14px; line-height: 20px; }
+  .reach strong { color: var(--lemon); font-weight: 600; }
+  .reach div { height: 10px; border-radius: 99px; background: rgb(255 255 255 / 18%); }
+  .reach i { display: block; height: 100%; border-radius: 99px; background: var(--lemon); }
+
+  .statement { padding-block: 108px 120px; text-align: center; }
+  .statement h2 {
+    font-size: 60px;
+    font-weight: 600;
+    line-height: 66px;
+    letter-spacing: -0.03em;
+  }
+  .statement p { max-width: 460px; margin: 12px auto 0; }
+
+  /* Impact */
+  .intro { margin-bottom: 38px; text-align: center; }
+  .intro .eyebrow { margin-bottom: 12px; }
+  .impact .strip > ul { gap: 36px; padding-inline: 20px; }
+  .impact :global(.amount) {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    width: 400px;
+    height: 480px;
+    padding: 30px 28px 18px;
+  }
+  .impact h3 {
+    font-size: 60px;
+    font-weight: 700;
+    line-height: 51px;
+    letter-spacing: -0.06em;
+  }
+  .impact :global(.amount p) { margin-block: 24px; }
+  .impact :global(.amount span) {
+    padding: 4px 16px;
+    border: 1px solid;
+    border-radius: 99px;
+    background: #fff;
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 20px;
+    letter-spacing: -0.02em;
+  }
+  .impact :global(.amount img) {
+    width: calc(100% + 20px);
+    max-width: none;
+    height: 199px;
+    margin: auto -10px 0;
+    border-radius: 12px;
+    object-fit: cover;
+  }
+  .note { margin-top: 38px; color: var(--muted-green); font-size: 16px; line-height: 24px; text-align: center; }
+
+  /* Giving is simple */
+  .giving { margin-top: 8px; padding-block: 106px; background: var(--mist); }
+  .giving .container {
+    display: grid;
+    grid-template-columns: 420px 1fr;
+    align-items: center;
+    gap: 90px;
+    padding-left: calc(var(--gutter) + 10px);
+  }
+  .frame-wrap :global(.frame) { height: 500px; }
+  .steps { display: grid; gap: 48px; }
+  .steps > div > p { margin-top: 12px; color: var(--muted); }
+  .steps .title { color: var(--ink); }
+  ol { display: grid; gap: 32px; }
+  ol li { display: flex; gap: 20px; }
+  ol li > span {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: 56px;
+    height: 56px;
+    border: 1px solid #a9a9a9;
+    border-radius: 50%;
+    font-size: 22px;
+    font-weight: 600;
+  }
+  ol h3 { margin-bottom: 5px; font-size: 18px; font-weight: 600; line-height: 26px; }
+  ol p { color: var(--muted); font-size: 14px; line-height: 20px; }
+
+  @media (max-width: 1180px) {
+    .giving .container { grid-template-columns: 1fr 1fr; gap: 56px; }
+  }
+  @media (max-width: 860px) {
+    .giving { padding-block: 64px; }
+    .giving .container { grid-template-columns: 1fr; gap: 48px; padding-inline: calc(var(--gutter) + 10px); }
+    .frame-wrap :global(.frame) { height: 380px; }
+    .steps { gap: 32px; }
+  }
+  @media (max-width: 720px) {
+    .cards { margin-top: 44px; }
+    .cards ul { gap: 34px; }
+    .cards :global(.card) { width: 300px; height: 380px; }
+    .cards :global(.bank) { padding: 40px 32px; font-size: 32px; line-height: 34px; }
+    .cards :global(.pack) { padding: 24px 24px 0; }
+    .cards :global(.pack strong) { font-size: 46px; line-height: 50px; }
+    .cards :global(.pack img) { height: 170px; }
+    .cards :global(.volunteers) { padding: 24px 22px; font-size: 15px; line-height: 21px; }
+    .faces > * { width: 60px; height: 60px; }
+    :global(.volunteers) h2 { font-size: 26px; line-height: 31px; }
+
+    .statement { padding-block: 72px 80px; }
+    .statement h2 { font-size: clamp(27px, 8.9vw, 46px); line-height: 1.12; }
+
+    .impact .strip > ul { gap: 28px; }
+    .impact :global(.amount) { width: 310px; height: 430px; padding: 26px 22px 16px; }
+    .impact h3 { font-size: 48px; line-height: 44px; }
+    .impact :global(.amount img) { height: 170px; }
+  }
+</style>

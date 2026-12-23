@@ -1,0 +1,21 @@
+---
+import DonateStep from '../../layouts/DonateStep.astro';
+import Button from '../../components/Button.astro';
+import { routes } from '../../data/site';
+---
+
+<DonateStep title="Jazakumu Llahu Khayran">
+  <div class="thanks">
+    <h1 class="title">Jazakumu Llahu Khayran.</h1>
+    <p>Copy the details below into your banking app. Every contribution goes to the Ramadan Food Bank.</p>
+  </div>
+  <Button href={routes.campaign} full>Close tab</Button>
+</DonateStep>
+
+<style>
+  .thanks { margin-top: 92px; text-align: center; }
+  p { margin-top: 8px; color: var(--muted-green); font-size: 16px; line-height: 24px; }
+  @media (max-width: 860px) {
+    .thanks { margin-top: 48px; }
+  }
+</style>

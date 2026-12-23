@@ -1,0 +1,74 @@
+---
+/** Lemon call-to-action band that overlaps the top of the footer. */
+import Frame from './Frame.astro';
+import sisters from '../assets/images/sisters-walking.jpg';
+import { Image } from 'astro:assets';
+
+interface Props { eyebrow?: string; heading: string; body: string[] }
+const { eyebrow, heading, body } = Astro.props;
+---
+
+<section class="cta">
+  <Frame background="var(--lemon)" border={2} corner={22}>
+    <div class="inner">
+      <div class="photo">
+        <Image src={sisters} alt="Three sisters walking away together, carrying green bags filled with food" widths={[480, 800, 1024]} sizes="(max-width: 960px) 90vw, 540px" data-parallax />
+      </div>
+      <div class="copy" data-reveal-group>
+        {eyebrow && <p class="eyebrow" data-reveal>{eyebrow}</p>}
+        <h2 data-reveal>{heading}</h2>
+        <div class="body" data-reveal>{body.map((text) => <p>{text}</p>)}</div>
+        <div class="actions" data-reveal><slot /></div>
+      </div>
+    </div>
+  </Frame>
+</section>
+
+<style>
+  .cta {
+    position: relative;
+    z-index: 1;
+    width: calc(100% - 2 * var(--gutter) - 20px);
+    max-width: 1180px;
+    margin: 58px auto -151px;
+  }
+  .inner {
+    display: grid;
+    grid-template-columns: 540px 1fr;
+    align-items: center;
+    gap: 60px;
+    min-height: 546px;
+    padding: 18px;
+  }
+  .photo { align-self: stretch; overflow: hidden; }
+  .photo img { width: 100%; height: 510px; object-fit: cover; }
+  .copy { display: grid; gap: 20px; padding-right: 0; }
+  .eyebrow { color: var(--ink); }
+  h2 {
+    font-size: 48px;
+    font-weight: 700;
+    line-height: 56px;
+    letter-spacing: -0.015em;
+  }
+  .body { display: grid; gap: 28px; color: var(--muted); }
+  .actions { display: flex; flex-wrap: wrap; gap: 20px; }
+
+  @media (max-width: 1240px) {
+    .inner { grid-template-columns: 1fr 1fr; gap: 40px; }
+    h2 { font-size: 40px; line-height: 48px; }
+  }
+  @media (max-width: 860px) {
+    .inner { grid-template-columns: minmax(0, 1fr); gap: 28px; min-height: 0; padding: 14px; }
+    .photo img { height: 320px; }
+    .copy { gap: 16px; padding: 0 8px 16px; }
+    h2 { font-size: 33px; line-height: 40px; }
+    .body { gap: 16px; }
+    .actions { gap: 12px; }
+  }
+  @media (max-width: 480px) {
+    .actions :global(.button) { width: 100%; }
+  }
+  @media (max-width: 360px) {
+    .copy { padding-inline: 0; }
+  }
+</style>

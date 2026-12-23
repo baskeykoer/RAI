@@ -1,0 +1,104 @@
+---
+import Base from '../layouts/Base.astro';
+import Button from '../components/Button.astro';
+import Frame from '../components/Frame.astro';
+import { whatsappLink } from '../data/site';
+
+const contact = (topic: string) => ({
+  href: whatsappLink(`Assalamu alaykum, ${topic}`),
+  soon: 'Our WhatsApp number is coming soon.',
+});
+---
+
+<Base title="Get involved" description="Volunteer, partner or sponsor. There's a meaningful way to be part of what we're building.">
+  <section class="hero container">
+    <span class="tag" data-intro>Get Involved</span>
+    <h1 class="display" data-intro>How Would You Like <br />to Get Involved?</h1>
+    <p data-intro>Goodness grows when we come together. Whether you have time to give, skills to share, a cause to support or an idea to collaborate on, there's a meaningful way to be part of what we're building.</p>
+  </section>
+
+  <div class="ways" data-reveal-group>
+    <section class="volunteer" data-reveal>
+      <Frame class="way" color="#7db78a" background="#eef5ef" border={1}>
+        <div class="lead">
+          <h2 class="title">Volunteer With Us</h2>
+          <p>Give your time, skills and energy to initiatives that make a difference. Become part of a team committed to serving others.</p>
+          <Button {...contact('I would like to volunteer with RAI.')} size="medium">Share your interest</Button>
+        </div>
+        {/* Photo space from the design. Replace this box with an <Image /> when the photo is ready. */}
+        <div class="space"></div>
+      </Frame>
+    </section>
+
+    <section class="partner" data-reveal>
+      <Frame class="way" color="var(--pink)" background="#ffedf6" border={1}>
+        <h2 class="title">Partner With Us</h2>
+        <p>We believe meaningful change happens through collaboration. Partner with RAI to develop initiatives that benefit our sisters and wider communities.</p>
+        <Button {...contact('I would like to talk about partnering with RAI.')} variant="pink" size="medium">Explore Partnership</Button>
+      </Frame>
+    </section>
+
+    <section class="sponsor" data-reveal>
+      <Frame class="way" color="#ffad0d" background="#fcf8f3" border={1}>
+        <h2 class="title">Sponsor Our Initiatives</h2>
+        <p>Support our programmes through financial contributions, resources or other forms of sponsorship that help us extend our reach.</p>
+        <Button {...contact('I would like to sponsor an RAI initiative.')} variant="black" size="medium">Become a Sponsor</Button>
+      </Frame>
+    </section>
+
+    <section class="enquiries" id="contact" data-reveal>
+      <Frame class="way" color="#a9a9a9" background="#fff" border={1}>
+        <div>
+          <h2 class="title">General Enquiries</h2>
+          <p>Have a question, suggestion or something you'd like to discuss with us? We'd love to hear from you.</p>
+        </div>
+        <Button {...contact('I have a question for RAI.')} variant="quiet" class="team">Contact our team</Button>
+      </Frame>
+    </section>
+  </div>
+</Base>
+
+<style>
+  .hero h1 { letter-spacing: -0.05em; }
+  .ways {
+    display: grid;
+    grid-template: 'v p' 1fr 'v s' 1fr 'e e' auto / 552fr 532fr;
+    gap: 38px 36px;
+    max-width: 1160px;
+    margin: 109px auto 101px;
+    padding-inline: 20px;
+  }
+  .volunteer { grid-area: v; }
+  .partner { grid-area: p; }
+  .sponsor { grid-area: s; }
+  .enquiries { grid-area: e; }
+
+  .ways :global(.way) {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    height: 100%;
+    padding: 39px;
+  }
+  .ways .title { color: var(--ink); }
+  .ways p { margin-block: 20px; color: var(--muted); font-size: 16px; line-height: 24px; }
+
+  .volunteer :global(.way) { justify-content: space-between; gap: 32px; padding: 19px; }
+  .volunteer .lead { padding: 12px 10px; }
+  .volunteer p { margin-block: 24px; }
+  .space { width: 100%; height: 248px; background: #d9d9d9; }
+
+  .enquiries :global(.way) { flex-direction: row; align-items: center; justify-content: space-between; gap: 32px; padding: 59px; }
+  .enquiries p { margin-block: 12px 0; }
+  .ways :global(.team) { height: 54px; padding-inline: 24px; border-width: 1px; color: var(--ink); }
+
+  @media (max-width: 860px) {
+    .ways { grid-template: 'v' 'p' 's' 'e' / minmax(0, 1fr); gap: 32px; margin-block: 56px 72px; padding-inline: 30px; }
+    .ways :global(.way) { padding: 28px 22px; }
+    .volunteer :global(.way) { padding: 16px 12px; }
+    .space { height: 200px; }
+    .ways .title { font-size: 28px; line-height: 35px; }
+    .enquiries :global(.way) { flex-direction: column; align-items: flex-start; gap: 20px; }
+  }
+</style>

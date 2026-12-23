@@ -1,0 +1,139 @@
+---
+import Base from '../layouts/Base.astro';
+import Button from '../components/Button.astro';
+import Cta from '../components/Cta.astro';
+import FeaturedCampaign from '../components/FeaturedCampaign.astro';
+import Frame from '../components/Frame.astro';
+import GalleryArt from '../components/GalleryArt.astro';
+import Icon from '../components/Icon.astro';
+import { campaign, routes } from '../data/site';
+
+/** Give a programme an `image` (and `alt`) to replace the lemon box with a photo. */
+const programmes = [
+  {
+    title: 'Halaqahs & Islamic Learning',
+    text: 'Creating spaces for beneficial knowledge, meaningful Islamic discussions and spiritual growth, helping sisters strengthen their relationship with Allah.',
+    frame: { background: 'var(--lemon)' },
+  },
+  {
+    title: 'Sisterhood & Community Gatherings',
+    text: 'Bringing sisters together to build meaningful relationships, share experiences and support one another on their journey of faith and personal growth.',
+    frame: { background: 'var(--lemon)' },
+  },
+  {
+    title: 'Humanitarian & Outreach Programmes',
+    text: 'Extending kindness and practical support to vulnerable communities through charitable initiatives that bring relief, hope and dignity.',
+    frame: { background: 'var(--lemon)' },
+  },
+];
+---
+
+<Base title="Our work" description="Our programmes are designed to nurture faith, strengthen sisterhood and extend compassion beyond our community.">
+  <section class="hero container">
+    <span class="tag" data-intro>Our Work</span>
+    <h1 class="display" data-intro>Turning Faith Into <br />Meaningful Action.</h1>
+    <p data-intro>Our programmes are designed to nurture faith, strengthen sisterhood and extend compassion beyond our community. Every initiative is an opportunity to learn, grow and serve for the sake of Allah.</p>
+  </section>
+
+  <ul class="programmes">
+    {programmes.map(({ title, text, frame }) => (
+      <li data-reveal-group>
+        <div class="copy" data-reveal>
+          <h2 class="subtitle">{title}</h2>
+          <p>{text}</p>
+        </div>
+        <div class="box" data-reveal><Frame {...frame} border={3.4} corner={26} /></div>
+      </li>
+    ))}
+  </ul>
+
+  <FeaturedCampaign eyebrow="Featured Initiative" heading="Making a Difference, One Initiative at a Time.">
+    <div class="target">
+      <p class="label">CAMPAIGN TARGET</p>
+      <strong>{campaign.target}</strong>
+      <p>{campaign.targetNote}</p>
+      <p class="dates"><Icon name="calendar" />{campaign.period}</p>
+    </div>
+    <Fragment slot="actions">
+      <Button href={routes.donate} variant="lemon">Donate Now</Button>
+      <Button href={routes.campaign}>Explore Campaign</Button>
+    </Fragment>
+  </FeaturedCampaign>
+
+  <section class="gallery container">
+    <h2 class="subtitle" data-reveal>Our Gallery</h2>
+    <GalleryArt />
+    <div data-reveal>
+      <h3 class="subtitle">Beautiful Moments Await.</h3>
+      <p>Our journey is unfolding. Soon, this space will be filled with moments of sisterhood, learning and purposeful service.</p>
+    </div>
+  </section>
+
+  <Cta
+    heading="Be Part of Something Beneficial."
+    body={[
+      'Whether through your time, knowledge, skills or generosity, you can help us extend goodness beyond ourselves.',
+      "Together, let's grow in faith and serve with purpose.",
+    ]}
+  >
+    <Button href={routes.involved}>Get Involved</Button>
+    <Button href={routes.campaign} variant="outline">Support Our Work</Button>
+  </Cta>
+</Base>
+
+<style>
+  .programmes {
+    display: grid;
+    gap: 94px;
+    max-width: 1080px;
+    margin-inline: auto;
+    padding: 74px 20px 125px;
+  }
+  .programmes li {
+    display: grid;
+    grid-template-columns: 1fr 394px;
+    align-items: center;
+    gap: 30px;
+  }
+  .programmes li:nth-child(even) { grid-template-columns: 394px 1fr; }
+  .programmes li:nth-child(even) .box { order: -1; }
+  .programmes :global(.frame) { height: 348px; }
+  .programmes p { margin-top: 12px; }
+
+  .target .label { font-size: 12px; font-weight: 500; line-height: 16px; }
+  .target { color: var(--muted-green); }
+  .target strong {
+    display: block;
+    margin-block: 12px;
+    color: var(--ink-green);
+    font-size: 40px;
+    line-height: 48px;
+    letter-spacing: -0.01em;
+  }
+  .target .dates {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 12px;
+    font-size: 14px;
+    line-height: 20px;
+  }
+  .dates :global(svg) { color: var(--green-bright); }
+
+  .gallery { padding-top: 119px; text-align: center; }
+  .gallery h2 { color: var(--green); }
+  .gallery :global(svg.art) { width: min(476px, 100%); height: auto; margin: 80px auto; overflow: visible; }
+  .gallery div p { max-width: 504px; margin: 12px auto 0; color: var(--muted); font-size: 16px; line-height: 24px; }
+  .gallery + :global(.cta) { margin-top: 92px; }
+
+  @media (max-width: 860px) {
+    .programmes { gap: 56px; padding: 56px 30px 80px; }
+    .programmes li,
+    .programmes li:nth-child(even) { grid-template-columns: 1fr; gap: 32px; }
+    .programmes .box { order: -1; }
+    .programmes :global(.frame) { height: 260px; }
+    .programmes :global(.frame > i) { --s: 20px; --b: 2.8px; }
+    .gallery { padding-top: 72px; }
+    .gallery :global(svg.art) { margin-block: 48px; }
+  }
+</style>

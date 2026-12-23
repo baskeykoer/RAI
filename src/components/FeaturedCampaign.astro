@@ -1,0 +1,76 @@
+---
+/** Dark green band with the campaign card. The slot holds figures and buttons. */
+import { Image } from 'astro:assets';
+import Pattern from './Pattern.astro';
+import hall from '../assets/images/packing-hall.jpg';
+import { campaign } from '../data/site';
+
+interface Props { eyebrow: string; heading: string }
+const { eyebrow, heading } = Astro.props;
+---
+
+<section class="featured">
+  <Pattern />
+  <div class="container">
+    <div data-reveal-group>
+      <p class="eyebrow" data-reveal>{eyebrow}</p>
+      <h2 class="title" data-reveal>{heading}</h2>
+    </div>
+    <article data-reveal>
+      <div class="photo">
+        <Image src={hall} alt="Volunteers packing sacks of rice and boxes of food in a bright hall" widths={[480, 800, 1200, 1536]} sizes="(max-width: 960px) 100vw, 940px" data-parallax />
+      </div>
+      <div class="info">
+        <div>
+          <span class="tag">Active campaign</span>
+          <h3 class="title">{campaign.title}</h3>
+          <p>{campaign.summary}</p>
+        </div>
+        <slot />
+        <div class="actions"><slot name="actions" /></div>
+      </div>
+    </article>
+  </div>
+  <Pattern flip />
+</section>
+
+<style>
+  .featured { background: var(--green-deep); }
+  .container { padding-block: 100px; }
+  .eyebrow { margin-bottom: 12px; color: var(--lemon); }
+  h2 { color: #fff; }
+  article {
+    display: grid;
+    grid-template-columns: 700fr 498fr;
+    min-height: 630px;
+    margin-top: 64px;
+    background: #fff;
+  }
+  .photo { position: relative; overflow: hidden; }
+  .photo img { position: absolute; width: 100%; height: 100%; object-fit: cover; }
+  .info {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 60px;
+    padding: 48px;
+  }
+  .tag { padding-inline: 12px; }
+  h3 { margin-block: 12px; text-wrap: wrap; }
+  .info p { color: var(--muted-green); font-size: 16px; line-height: 24px; }
+  .actions { display: flex; gap: 12px; }
+  .actions :global(.button:last-child) { flex: 1; padding-inline: 16px; }
+
+  @media (max-width: 1180px) {
+    article { grid-template-columns: 1fr 1fr; }
+    .info { padding: 32px; gap: 40px; }
+    .actions { flex-wrap: wrap; }
+    .actions :global(.button) { flex: 1; }
+  }
+  @media (max-width: 860px) {
+    .container { padding-block: 64px; }
+    article { grid-template-columns: 1fr; margin-top: 32px; }
+    .photo { height: 300px; }
+    .info { padding: 28px 20px; gap: 32px; }
+  }
+</style>

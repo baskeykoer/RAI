@@ -1,0 +1,83 @@
+---
+import DonateStep from '../../layouts/DonateStep.astro';
+import Button from '../../components/Button.astro';
+import Icon from '../../components/Icon.astro';
+import { bank, routes } from '../../data/site';
+---
+
+<DonateStep title="Support by bank transfer">
+  <div>
+    <h1 class="title">Support by bank transfer</h1>
+    <p class="intro">Copy the details below into your banking app. Every contribution goes to the Ramadan Food Bank.</p>
+  </div>
+
+  <div class="alert">
+    <Icon name="info" />
+    <div>
+      <p><strong>You complete the transfer in your own bank app</strong></p>
+      <p>This website does not take payments. We will never ask for card details, PINs or OTPs.</p>
+    </div>
+  </div>
+
+  {!bank.confirmed && (
+    <div class="alert sample">
+      <Icon name="info" />
+      <div>
+        <p><strong>Sample details. Please do not transfer yet</strong></p>
+        <p>RAI is confirming its account. The details below are placeholders.</p>
+      </div>
+    </div>
+  )}
+
+  <dl>
+    <div><dt>Bank name</dt><dd>{bank.bankName}</dd></div>
+    <div><dt>Account name</dt><dd>{bank.accountName}</dd></div>
+    <div>
+      <dt>Account number</dt>
+      <dd class="number">
+        {bank.accountNumber}
+        <Button variant="quiet" size="small" icon="copy" data-copy={bank.accountNumber} aria-label="Copy account number">Copy</Button>
+      </dd>
+    </div>
+    <div><dt>Currency</dt><dd>{bank.currency}</dd></div>
+  </dl>
+
+  <Button href={routes.thanks} full>Payment done</Button>
+</DonateStep>
+
+<style>
+  .intro { margin-top: 8px; color: var(--muted-green); font-size: 16px; line-height: 24px; }
+  .alert {
+    display: flex;
+    gap: 12px;
+    padding: 16px;
+    border-radius: 12px;
+    background: var(--mist);
+    font-size: 14px;
+    line-height: 20px;
+  }
+  .alert > :global(svg) { flex: none; }
+  .alert strong { font-weight: 600; }
+  .alert p + p { margin-top: 2px; color: var(--muted); }
+  .sample { margin-top: -8px; background: #fff3d6; }
+
+  dl { border: 1px solid var(--line); border-radius: var(--radius); }
+  dl > div { padding: 20px; }
+  dl > div + div { border-top: 1px solid var(--line); }
+  dt { margin-bottom: 4px; color: var(--muted); font-size: 12px; font-weight: 500; line-height: 16px; }
+  dd { font-size: 16px; font-weight: 600; line-height: 24px; }
+  .number {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    font-size: 24px;
+    line-height: 32px;
+    letter-spacing: 0.02em;
+  }
+  .number :global(.button) { letter-spacing: 0; }
+
+  @media (max-width: 360px) {
+    .number { gap: 8px; font-size: 20px; }
+  }
+</style>
