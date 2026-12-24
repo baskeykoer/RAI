@@ -36,9 +36,10 @@ const impact = [
 ];
 
 const steps = [
-  ['Choose the campaign', 'Read what the Ramadan Food Bank provides and who it supports.'],
-  ['Copy our bank details', 'Tap Copy next to the account number on the campaign page.'],
-  ['Transfer and share', 'Send your gift from your bank app, then share the campaign with family and friends.'],
+  // [title, text, ring colour, number colour]. The ring matches the banner beside it.
+  ['Choose the campaign', 'Read what the Ramadan Food Bank provides and who it supports.', 'var(--pink)', 'var(--pink)'],
+  ['Copy our bank details', 'Tap Copy next to the account number on the campaign page.', 'var(--lemon)', 'var(--green)'],
+  ['Transfer and share', 'Send your gift from your bank app, then share the campaign with family and friends.', '#ffad0d', '#9a6400'],
 ];
 
 const statement = '300 families. 30 days of Ramadan. One sisterhood.';
@@ -118,8 +119,8 @@ const statement = '300 families. 30 days of Ramadan. One sisterhood.';
           <p>No card details, no sign-up. You give straight from your own bank app.</p>
         </div>
         <ol data-reveal-group>
-          {steps.map(([title, text], i) => (
-            <li data-reveal>
+          {steps.map(([title, text, ring, number], i) => (
+            <li style={`--ring:${ring};--number:${number}`} data-reveal>
               <button type="button" data-step>
                 <span class="number" aria-hidden="true">
                   <svg viewBox="0 0 56 56" fill="none">
@@ -290,17 +291,17 @@ const statement = '300 families. 30 days of Ramadan. One sisterhood.';
     font-weight: 600;
     transition: color 0.4s;
   }
-  .number svg { position: absolute; inset: 0; stroke: #a9a9a9; }
+  .number svg { position: absolute; inset: 0; overflow: visible; stroke: #a9a9a9; }
   [data-ring] {
-    stroke: var(--pink);
-    stroke-width: 2.5;
+    stroke: var(--ring);
+    stroke-width: 3.5;
     stroke-dasharray: 100;
     stroke-dashoffset: 100;
     transform: rotate(-90deg);
     transform-origin: center;
   }
-  [aria-current] .number { color: var(--pink); }
-  [aria-current] .number circle:first-child { stroke: rgb(239 87 167 / 25%); }
+  [aria-current] .number { color: var(--number); }
+  [aria-current] .number circle:first-child { stroke: color-mix(in srgb, var(--ring) 35%, transparent); }
   .playing ol button:not([aria-current]) { opacity: 0.35; }
   .playing ol button:not([aria-current]):is(:hover, :focus-visible) { opacity: 0.75; }
 

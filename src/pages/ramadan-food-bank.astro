@@ -4,14 +4,13 @@ import Base from '../layouts/Base.astro';
 import Button from '../components/Button.astro';
 import Cta from '../components/Cta.astro';
 import Icon from '../components/Icon.astro';
+import ShareModal from '../components/ShareModal.astro';
 import Progress from '../components/Progress.astro';
 import hall from '../assets/images/packing-hall.jpg';
-import { campaign, faqs, routes } from '../data/site';
-
-const share = 'Help 300 families start Ramadan with food on the table.';
+import { campaign, faqs, link, routes, share } from '../data/site';
 ---
 
-<Base title={campaign.title} description={campaign.summary}>
+<Base title={campaign.title} description={campaign.summary} image={link(share.flyer)}>
   <div class="page">
     <h1 data-intro>{campaign.fullTitle}</h1>
 
@@ -23,7 +22,7 @@ const share = 'Help 300 families start Ramadan with food on the table.';
       <div><Progress stacked /></div>
       <div class="buttons">
         <Button href={routes.donate} full>Donate Now</Button>
-        <Button variant="lemon" full data-share={share}>Share</Button>
+        <Button variant="lemon" full data-share aria-haspopup="dialog">Share</Button>
       </div>
       <dl>
         <div><dt><Icon name="group" />Donors</dt><dd>{campaign.donors}</dd></div>
@@ -53,7 +52,7 @@ const share = 'Help 300 families start Ramadan with food on the table.';
 
       {/* On phones and tablets these two stay fixed at the bottom of the screen */}
       <div class="pair">
-        <Button variant="lemon" full data-share={share}>Share</Button>
+        <Button variant="lemon" full data-share aria-haspopup="dialog">Share</Button>
         <Button href={routes.donate} full>Donate Now</Button>
       </div>
 
@@ -70,6 +69,7 @@ const share = 'Help 300 families start Ramadan with food on the table.';
   </div>
 
   <Cta />
+  <ShareModal />
 </Base>
 
 <style>

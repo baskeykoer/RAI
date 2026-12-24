@@ -46,7 +46,7 @@ const attrs = href ? { href } : { type: 'button' as const, 'data-soon': soon };
 
   /* Copy buttons hold both icons and swap them once the text is copied (see main.ts) */
   [data-copy] :global(svg:last-child) { display: none; }
-  [data-copy].copied { border-color: var(--green-bright); color: var(--green-bright); }
+  .quiet[data-copy].copied { border-color: var(--green-bright); color: var(--green-bright); }
   [data-copy].copied :global(svg) { display: none; }
   [data-copy].copied :global(svg:last-child) { display: block; animation: pop 0.35s cubic-bezier(0.3, 1.6, 0.6, 1); }
   @keyframes pop { from { transform: scale(0.3) rotate(-25deg); } }

@@ -28,7 +28,7 @@ import { bank, routes } from '../../data/site';
       <dt>Account number</dt>
       <dd class="number">
         {bank.accountNumber}
-        <Button variant="quiet" size="small" icon="copy" data-copy={bank.accountNumber} class="copy" aria-label="Copy account number">Copy</Button>
+        <Button variant="quiet" size="small" icon="copy" data-copy={bank.accountNumber} data-copy-done="Account number copied." class="copy" aria-label="Copy account number">Copy</Button>
       </dd>
     </div>
     <div><dt>Currency</dt><dd>{bank.currency}</dd></div>

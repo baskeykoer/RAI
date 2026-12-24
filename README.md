@@ -31,8 +31,9 @@ set `BASE_PATH`, for example `BASE_PATH=/RAI npm run build`.
 Edit [`src/data/site.ts`](src/data/site.ts). It holds the bank details, WhatsApp number, social
 links, campaign figures and FAQs. Check every figure before launch.
 
-- Set `bank.confirmed` to `true` once the bank details are checked. This removes the "do not transfer yet" notice.
-- Add the WhatsApp number and social links. Their buttons say "coming soon" while they are empty.
+- Add the WhatsApp number. Its buttons say "coming soon" while it is empty.
+- Set `SITE_URL` when building, for example `SITE_URL=https://example.org npm run build`. Shared links then show the flyer as their picture.
+- The share caption is `share.caption` in the same file. The flyer is `public/ramadan-food-bank-flyer.jpg`.
 
 ## Animation
 

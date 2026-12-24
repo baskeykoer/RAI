@@ -4,15 +4,19 @@ import '@fontsource-variable/inter/wght-italic.css';
 import '../styles/global.css';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
-import { link, site } from '../data/site';
+import { link, share, site } from '../data/site';
 
 interface Props {
   title: string;
   description?: string;
+  /** Picture shown when the page's link is shared, such as on WhatsApp. */
+  image?: string;
   /** The donate steps use their own small header and no footer. */
   bare?: boolean;
 }
-const { title, description = site.description, bare = false } = Astro.props;
+const { title, description = site.description, image = link(share.flyer), bare = false } = Astro.props;
+// Apps need the full address of the picture, so set SITE_URL when building for the live site
+const picture = Astro.site ? new URL(image, Astro.site).href : image;
 const fullTitle = `${title} | ${site.name}`;
 ---
 
@@ -26,6 +30,10 @@ const fullTitle = `${title} | ${site.name}`;
     <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={description} />
     <meta property="og:type" content="website" />
+    <meta property="og:image" content={picture} />
+    <meta property="og:image:width" content="1080" />
+    <meta property="og:image:height" content="1350" />
+    <meta name="twitter:card" content="summary_large_image" />
     <meta name="theme-color" content="#274a34" />
     <link rel="icon" type="image/svg+xml" href={link('/favicon.svg')} />
     <script is:inline>
