@@ -1,0 +1,61 @@
+---
+import { campaign, naira } from '../data/site';
+interface Props {
+  /** Put the goal under the amount instead of beside it. */
+  stacked?: boolean;
+  /** Leave out the count-up animation. */
+  still?: boolean;
+}
+const { stacked, still } = Astro.props;
+const percent = (campaign.raised / campaign.goal) * 100;
+---
+
+<div class="progress" data-progress={still ? undefined : ''}>
+  <p class:list={['amounts', { stacked }]}>
+    <strong data-count={campaign.raised}>{naira(campaign.raised)}</strong>
+    <span>raised of {naira(campaign.goal)} goal</span>
+  </p>
+  <div class="track" role="progressbar" aria-label="Raised so far" aria-valuemin="0" aria-valuemax="100" aria-valuenow={percent.toFixed(2)}>
+    <div class="fill" style={`width:${percent}%`} data-fill></div>
+  </div>
+  <p class="meta">
+    <strong>{percent.toFixed(2)}% of goal</strong>
+    <span>Updated {campaign.updated}</span>
+  </p>
+</div>
+
+<style>
+  .progress { display: grid; gap: 12px; width: 100%; color: var(--muted-green); }
+  .amounts {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    column-gap: 8px;
+    font-size: 16px;
+    line-height: 24px;
+  }
+  .stacked { flex-direction: column; }
+  .amounts strong {
+    color: var(--ink-green);
+    font-size: 40px;
+    line-height: 48px;
+    letter-spacing: -0.01em;
+    font-variant-numeric: tabular-nums;
+  }
+  .track { height: 10px; border-radius: 99px; background: var(--line); }
+  .fill {
+    min-width: 12px;
+    height: 100%;
+    border-radius: 99px;
+    background: linear-gradient(90deg, var(--lemon), #728a50);
+  }
+  .meta {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    column-gap: 8px;
+    font-size: 14px;
+    line-height: 20px;
+  }
+  .meta strong { color: var(--green-bright); font-weight: 600; }
+</style>

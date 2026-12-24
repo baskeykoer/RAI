@@ -1,0 +1,99 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import Cta from '../components/Cta.astro';
+import FeaturedCampaign from '../components/FeaturedCampaign.astro';
+import GalleryArt from '../components/GalleryArt.astro';
+import halaqah from '../assets/images/halaqah.jpg';
+import congregation from '../assets/images/congregation.jpg';
+import outreach from '../assets/images/outreach.jpg';
+
+const programmes = [
+  {
+    title: 'Halaqahs & Islamic Learning',
+    text: 'Creating spaces for beneficial knowledge, meaningful Islamic discussions and spiritual growth, helping sisters strengthen their relationship with Allah.',
+    image: halaqah,
+    alt: 'Sisters sitting together on a mosque carpet, talking and smiling',
+  },
+  {
+    title: 'Sisterhood & Community Gatherings',
+    text: 'Bringing sisters together to build meaningful relationships, share experiences and support one another on their journey of faith and personal growth.',
+    image: congregation,
+    alt: 'A large gathering of women seated in a mosque',
+  },
+  {
+    title: 'Humanitarian & Outreach Programmes',
+    text: 'Extending kindness and practical support to vulnerable communities through charitable initiatives that bring relief, hope and dignity.',
+    image: outreach,
+    alt: 'A sister handing a food parcel to an older woman',
+  },
+];
+---
+
+<Base title="Our work" description="Our programmes are designed to nurture faith, strengthen sisterhood and extend compassion beyond our community.">
+  <section class="hero container">
+    <span class="tag" data-intro>Our Work</span>
+    <h1 class="display" data-intro>Turning Faith Into <br />Meaningful Action.</h1>
+    <p data-intro>Our programmes are designed to nurture faith, strengthen sisterhood and extend compassion beyond our community. Every initiative is an opportunity to learn, grow and serve for the sake of Allah.</p>
+  </section>
+
+  <ul class="programmes">
+    {programmes.map(({ title, text, image, alt }) => (
+      <li data-reveal-group>
+        <div class="copy" data-reveal>
+          <h2 class="subtitle">{title}</h2>
+          <p>{text}</p>
+        </div>
+        <div class="box" data-reveal><Image src={image} alt={alt} widths={[400, 800, 1024]} sizes="(max-width: 860px) 100vw, 600px" /></div>
+      </li>
+    ))}
+  </ul>
+
+  <FeaturedCampaign />
+
+  <section class="gallery container">
+    <h2 class="subtitle" data-reveal>Our Gallery</h2>
+    <GalleryArt />
+    <div data-reveal>
+      <h3 class="subtitle">Beautiful Moments Await.</h3>
+      <p>Our journey is unfolding. Soon, this space will be filled with moments of sisterhood, learning and purposeful service.</p>
+    </div>
+  </section>
+
+  <Cta />
+</Base>
+
+<style>
+  .programmes {
+    display: grid;
+    gap: 80px;
+    max-width: 980px;
+    margin-inline: auto;
+    padding: 62px 20px 120px;
+  }
+  .programmes li {
+    display: grid;
+    grid-template-columns: 1fr 394px;
+    align-items: center;
+    gap: 50px;
+  }
+  .programmes li:nth-child(even) { grid-template-columns: 394px 1fr; }
+  .programmes li:nth-child(even) .box { order: -1; }
+  .programmes img { width: 100%; height: 400px; border-radius: 32px; object-fit: cover; }
+  .programmes p { margin-top: 12px; }
+
+  .gallery { padding-block: 120px 91px; text-align: center; }
+  .gallery h2 { color: var(--green); }
+  .gallery :global(svg.art) { width: min(316px, 75%); height: auto; margin: 98px auto; overflow: visible; }
+  .gallery div p { max-width: 504px; margin: 12px auto 0; color: var(--muted); font-size: 16px; line-height: 24px; }
+
+  @media (max-width: 860px) {
+    .programmes { gap: 56px; padding: 48px var(--gutter) 80px; }
+    .programmes li,
+    .programmes li:nth-child(even) { grid-template-columns: 1fr; gap: 32px; }
+    .programmes .box { order: -1; }
+    .programmes img { height: clamp(260px, 75vw, 480px); border-radius: 26px; }
+    .gallery { padding-block: 72px 0; }
+    .gallery :global(svg.art) { margin-block: 48px; }
+  }
+</style>

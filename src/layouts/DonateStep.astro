@@ -1,0 +1,43 @@
+---
+/** Shell for the two donate screens: logo, Close button and a 500px column. */
+import Base from './Base.astro';
+import Logo from '../assets/svg/logo.svg';
+import Button from '../components/Button.astro';
+import { routes } from '../data/site';
+
+interface Props { title: string }
+---
+
+<Base title={Astro.props.title} bare>
+  <header slot="header">
+    <a href={routes.home} aria-label="Rawdatul Akhawat Initiative, home"><Logo aria-hidden="true" /></a>
+    <Button href={routes.campaign} variant="quiet" size="small" icon="close">Close</Button>
+  </header>
+  <div class="column">
+    <slot />
+  </div>
+</Base>
+
+<style>
+  header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 85px;
+    padding-inline: max(80px, calc(50% - 640px));
+    border-bottom: 1px solid #eee2d3;
+  }
+  .column {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
+    width: 100%;
+    max-width: 540px;
+    margin-inline: auto;
+    padding: 48px 20px 80px;
+  }
+  @media (max-width: 860px) {
+    header { height: 72px; padding-inline: var(--gutter); }
+    .column { padding-top: 32px; }
+  }
+</style>

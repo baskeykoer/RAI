@@ -1,0 +1,110 @@
+---
+import Base from '../layouts/Base.astro';
+import Button from '../components/Button.astro';
+import Cta from '../components/Cta.astro';
+import Enquiries from '../assets/svg/enquiries.svg';
+import { whatsappLink } from '../data/site';
+
+const contact = (topic: string) => ({
+  href: whatsappLink(`Assalamu alaykum, ${topic}`),
+  soon: 'Our WhatsApp number is coming soon.',
+});
+---
+
+<Base title="Get involved" description="Volunteer, partner or sponsor. There's a meaningful way to be part of what we're building.">
+  <section class="hero container">
+    <span class="tag" data-intro>Get Involved</span>
+    <h1 class="display" data-intro>How Would You Like <br />to Get Involved?</h1>
+    <p data-intro>Goodness grows together. Share your time, skills, support, or ideas and help build something meaningful.</p>
+  </section>
+
+  <div class="ways" data-reveal-group>
+    <section class="enquiries" id="contact" data-reveal>
+      <div>
+        <h2 class="title">General Enquiries</h2>
+        <p>Have a question, suggestion or something you'd like to discuss with us? We'd love to hear from you.</p>
+        <Button {...contact('I have a question for RAI.')}>Contact our team</Button>
+      </div>
+      <div class="art"><Enquiries aria-hidden="true" /></div>
+    </section>
+
+    <section class="sponsor" data-reveal>
+      <h2 class="title">Sponsor Our Initiatives</h2>
+      <p>Support our programmes with funding, resources or sponsorship.</p>
+      <Button {...contact('I would like to sponsor an RAI initiative.')} variant="black" size="medium">Become a Sponsor</Button>
+    </section>
+
+    <section class="partner" data-reveal>
+      <h2 class="title">Partner With Us</h2>
+      <p>Partner with RAI to create meaningful change for our sisters and communities.</p>
+      <Button {...contact('I would like to talk about partnering with RAI.')} variant="pink" size="medium">Explore Partnership</Button>
+    </section>
+
+    <section class="volunteer" data-reveal>
+      <div>
+        <h2 class="title">Volunteer With Us</h2>
+        <p>Give your time, skills and energy to initiatives that make a difference. Become part of a team committed to serving others.</p>
+      </div>
+      <Button {...contact('I would like to volunteer with RAI.')} variant="quiet" size="medium" class="interest">Share your interest</Button>
+    </section>
+  </div>
+
+  <Cta />
+</Base>
+
+<style>
+  .hero h1 { letter-spacing: -0.05em; }
+  .ways {
+    display: grid;
+    grid-template: 'e s' 290px 'e p' 290px 'v v' 200px / 583fr 541fr;
+    gap: 20px 16px;
+    max-width: 1180px;
+    margin: 128px auto 25px;
+    padding-inline: 20px;
+  }
+  .enquiries, .sponsor, .partner, .volunteer { border: 1px solid; border-radius: 40px; }
+  .title { color: var(--ink); }
+  .ways p { margin-top: 12px; color: var(--muted); font-size: 16px; line-height: 24px; }
+
+  .enquiries {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    grid-area: e;
+    gap: 32px;
+    padding: 19px;
+    border-color: #7db78a;
+    background: #eef5ef;
+  }
+  .enquiries > div:first-child { padding: 16px; }
+  .enquiries p { margin-block: 24px; }
+  .art { overflow: hidden; border: 1px solid var(--line); border-radius: 24px; }
+  .art :global(svg) { width: 100%; height: auto; }
+
+  .sponsor, .partner { display: flex; flex-direction: column; align-items: flex-start; padding: 31px; }
+  .sponsor { grid-area: s; border-color: #6dcfe8; background: var(--mist); }
+  .partner { grid-area: p; border-color: var(--pink); background: #ffedf6; }
+  .sponsor :global(.button), .partner :global(.button) { margin-top: auto; }
+
+  .volunteer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    grid-area: v;
+    gap: 32px;
+    padding: 0 47px;
+    border-color: #ffad0d;
+  }
+  .volunteer p { max-width: 532px; }
+  .ways :global(.interest) { color: var(--ink); }
+
+  @media (max-width: 860px) {
+    .ways { grid-template: 'e' 's' 'p' 'v' / minmax(0, 1fr); gap: 16px; margin-block: 48px 0; padding-inline: var(--gutter); }
+    .enquiries, .sponsor, .partner, .volunteer { border-radius: 32px; }
+    .title { font-size: 28px; line-height: 35px; }
+    .enquiries { padding: 12px; }
+    .sponsor, .partner, .volunteer { padding: 27px; }
+    .sponsor :global(.button), .partner :global(.button) { margin-top: 28px; }
+    .volunteer { flex-direction: column; align-items: flex-start; gap: 24px; }
+  }
+</style>

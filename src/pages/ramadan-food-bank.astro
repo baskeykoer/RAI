@@ -1,0 +1,171 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import Button from '../components/Button.astro';
+import Cta from '../components/Cta.astro';
+import Icon from '../components/Icon.astro';
+import ShareModal from '../components/ShareModal.astro';
+import Progress from '../components/Progress.astro';
+import hall from '../assets/images/packing-hall.jpg';
+import { campaign, faqs, link, routes, share } from '../data/site';
+---
+
+<Base title={campaign.title} description={campaign.summary} image={link(share.flyer)}>
+  <div class="page">
+    <h1 data-intro>{campaign.fullTitle}</h1>
+
+    <div class="photo" data-intro>
+      <Image src={hall} alt="Volunteers packing sacks of rice and boxes of food in a bright hall" widths={[480, 800, 1340]} sizes="(max-width: 960px) 100vw, 670px" loading="eager" />
+    </div>
+
+    <aside class="panel donate" aria-label="Donate" data-intro>
+      <div><Progress stacked /></div>
+      <div class="buttons">
+        <Button href={routes.donate} full>Donate Now</Button>
+        <Button variant="lemon" full data-share aria-haspopup="dialog">Share</Button>
+      </div>
+      <dl>
+        <div><dt><Icon name="group" />Donors</dt><dd>{campaign.donors}</dd></div>
+        <div><dt><Icon name="time" />Days left</dt><dd>{campaign.daysLeft}</dd></div>
+      </dl>
+    </aside>
+
+    <div class="left">
+      <article class="panel" data-reveal>
+        <h2>A Good Start to Ramadan</h2>
+        <div class="story">
+          <p>Ramadan is a blessed month of worship, reflection, generosity and compassion. Yet, for many families, having enough food for Suhoor and Iftar remains a daily struggle.</p>
+          <p>The RAI Ramadan Food Bank Project is a humanitarian initiative by Rawdatul Akhawat Initiative, dedicated to easing the burden of food insecurity among vulnerable and underserved households.</p>
+          <p>Through this initiative, we aim to raise ₦9,000,000 to provide essential food supplies to 300 households across Ilorin and other communities in Kwara State, helping them welcome Ramadan with dignity, ease and hope.</p>
+          <h3>Your Generosity Can Make a Difference</h3>
+          <figure>
+            <p>Allah says in the Qur’an:</p>
+            <blockquote>“The example of those who spend their wealth in the way of Allah is like a seed of grain which grows seven spikes; in each spike is a hundred grains. And Allah multiplies [His reward] for whom He wills.”</blockquote>
+            <figcaption>— Surah Al-Baqarah, 2:261 (excerpt)</figcaption>
+          </figure>
+          <p>Every contribution, no matter how small, can help put food on a family's table, ease their worries and allow them to embrace the blessed month with greater peace of mind.</p>
+          <p>We invite you to be part of this meaningful cause through financial contributions, donations of food items, or simply sharing this campaign with others.<br />Together, we can turn compassion into action and give 300 families a good start to Ramadan.</p>
+          <p><strong>Give sincerely. Give generously. Give for the sake of Allah.</strong></p>
+          <p>May Allah accept our efforts, bless our provisions and multiply the rewards of our generosity. Āmīn.</p>
+        </div>
+      </article>
+
+      {/* On phones and tablets these two stay fixed at the bottom of the screen */}
+      <div class="pair">
+        <Button variant="lemon" full data-share aria-haspopup="dialog">Share</Button>
+        <Button href={routes.donate} full>Donate Now</Button>
+      </div>
+
+      <section class="panel faqs" data-reveal>
+        <h2>FAQs</h2>
+        {faqs.map(({ question, answer }, i) => (
+          <details open={i === 0} name="faq">
+            <summary>{question}<Icon name="chevron" /></summary>
+            <p>{answer}</p>
+          </details>
+        ))}
+      </section>
+    </div>
+  </div>
+
+  <Cta />
+  <ShareModal />
+</Base>
+
+<style>
+  .page {
+    display: grid;
+    grid-template: 'title title' auto 'photo donate' auto 'left donate' 1fr / minmax(0, 672fr) minmax(0, 420fr);
+    column-gap: 48px;
+    max-width: 1220px;
+    margin-inline: auto;
+    padding: 32px 40px 100px;
+  }
+  h1 {
+    grid-area: title;
+    margin-bottom: 28px;
+    color: #13181c;
+    font-size: 48px;
+    font-weight: 600;
+    line-height: 58px;
+    letter-spacing: -0.015em;
+  }
+  .photo { grid-area: photo; }
+  .photo img { width: 100%; height: 457px; border-radius: 24px; object-fit: cover; }
+  .left { display: grid; grid-area: left; gap: 36px; margin-top: 36px; }
+
+  .panel { border: 1px solid var(--line); border-radius: var(--radius); }
+  .panel h2 {
+    padding: 24px;
+    border-bottom: 1px solid var(--line);
+    font-size: 22px;
+    font-weight: 600;
+    line-height: 30px;
+  }
+
+  .donate {
+    position: sticky;
+    top: 105px;
+    grid-area: donate;
+    align-self: start;
+    border-radius: 32px;
+    box-shadow: 0 12px 32px rgb(0 0 0 / 6%);
+  }
+  .donate > * { padding: 28px; }
+  .donate > * + * { border-top: 1px solid var(--line); }
+  .buttons { display: grid; gap: 12px; }
+  dl { display: grid; gap: 20px; font-size: 14px; line-height: 21px; }
+  dl div { display: flex; justify-content: space-between; }
+  dt { display: flex; align-items: center; gap: 6px; color: var(--muted); }
+
+  .story { display: grid; gap: 28px; padding: 24px; color: var(--muted); }
+  .story h3 { font-size: 18px; font-weight: 700; line-height: 28px; }
+  blockquote { margin: 0; font-style: italic; }
+  figcaption { font-weight: 700; }
+
+  .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+
+  .faqs h2 { padding-block: 20px; }
+  details + details { border-top: 1px solid var(--line); }
+  summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 20px 24px;
+    font-size: 16px;
+    font-weight: 600;
+    line-height: 24px;
+    cursor: pointer;
+    list-style: none;
+  }
+  summary::-webkit-details-marker { display: none; }
+  summary :global(svg) { flex: none; transition: transform 0.25s; }
+  details[open] summary :global(svg) { transform: rotate(180deg); }
+  details p { padding: 0 24px 20px; margin-top: -8px; color: var(--muted); font-size: 16px; line-height: 24px; }
+
+  @media (max-width: 960px) {
+    .page { grid-template: 'title' 'photo' 'donate' 'left' / minmax(0, 1fr); padding: 28px var(--gutter) 8px; }
+    h1 { margin-bottom: 20px; font-size: 34px; line-height: 41px; }
+    .photo img { height: clamp(240px, 62vw, 457px); }
+    .donate { position: static; margin-top: 24px; }
+    .donate > * { padding: 24px 20px; }
+    .donate .buttons { display: none; }
+    .pair {
+      position: fixed;
+      inset: auto 0 0;
+      z-index: 15;
+      padding: 12px var(--gutter) calc(12px + env(safe-area-inset-bottom));
+      border-top: 1px solid var(--line);
+      background: var(--page);
+      box-shadow: 0 -8px 24px rgb(0 0 0 / 6%);
+    }
+    /* Room for the fixed bar under the footer, and for messages above it */
+    :global(body) { padding-bottom: calc(77px + env(safe-area-inset-bottom)); background: var(--green-footer); }
+    :global(main), :global(.header) { background: var(--page); }
+    :global(.toast) { margin-bottom: 77px; }
+    .left { gap: 24px; margin-top: 24px; }
+    .story, .panel h2 { padding-inline: 20px; }
+    .story { gap: 22px; }
+  }
+</style>

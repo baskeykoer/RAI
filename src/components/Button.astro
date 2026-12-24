@@ -1,0 +1,80 @@
+---
+import type { HTMLAttributes } from 'astro/types';
+import Icon, { type IconName } from './Icon.astro';
+
+interface Props extends Omit<HTMLAttributes<'a'>, 'href'> {
+  /** Leave empty with `soon` set when the destination does not exist yet. */
+  href?: string;
+  /** Message shown instead of navigating while `href` is empty. */
+  soon?: string;
+  variant?: 'green' | 'lemon' | 'pink' | 'black' | 'outline' | 'quiet';
+  size?: 'large' | 'medium' | 'small';
+  icon?: IconName;
+  full?: boolean;
+  [data: `data-${string}`]: unknown;
+}
+
+const { href, soon, variant = 'green', size = 'large', icon, full, class: className, ...rest } = Astro.props;
+const Tag = href ? 'a' : 'button';
+const attrs = href ? { href } : { type: 'button' as const, 'data-soon': soon };
+---
+
+<Tag class:list={['button', variant, size, { full }, className]} {...attrs} {...rest as object}>
+  <span><slot /></span>
+  {icon && <Icon name={icon} size={size === 'large' ? 20 : 16} />}
+  {icon === 'copy' && <Icon name="check" size={16} />}
+</Tag>
+
+<style>
+  .button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    height: 52px;
+    padding: 0 32px;
+    border: 0;
+    border-radius: 999px;
+    font-size: 16px;
+    font-weight: 600;
+    line-height: 24px;
+    white-space: nowrap;
+    transition: background-color 0.2s, color 0.2s, border-color 0.2s, transform 0.2s;
+  }
+  .button:active { transform: scale(0.97); }
+  .button :global(svg) { transition: transform 0.25s; }
+
+  /* Copy buttons hold both icons and swap them once the text is copied (see main.ts) */
+  [data-copy] :global(svg:last-child) { display: none; }
+  .quiet[data-copy].copied { border-color: var(--green-bright); color: var(--green-bright); }
+  [data-copy].copied :global(svg) { display: none; }
+  [data-copy].copied :global(svg:last-child) { display: block; animation: pop 0.35s cubic-bezier(0.3, 1.6, 0.6, 1); }
+  @keyframes pop { from { transform: scale(0.3) rotate(-25deg); } }
+
+  .medium { height: 48px; padding: 0 24px; }
+  .small { height: 40px; padding: 0 16px; font-size: 14px; line-height: 20px; }
+  .full { width: 100%; }
+
+  .green { background: var(--green); color: #fff; }
+  .lemon { background: var(--lemon); color: var(--green); }
+  .pink { background: var(--pink); color: #fff; }
+  .black { background: var(--ink); color: #fff; }
+  .outline { border: 1px solid var(--green); background: transparent; color: var(--green); }
+  .quiet { border: 1.5px solid var(--line); background: transparent; color: var(--muted); }
+
+  @media (hover: hover) {
+    .button:hover :global(svg) { transform: translateX(3px); }
+    .green:hover { background: #18351f; }
+    .lemon:hover { background: #b5e36f; }
+    .pink:hover { background: #d63f8f; }
+    .black:hover { background: #333; }
+    .outline:hover { background: var(--green); color: var(--lemon); }
+    .quiet:hover { border-color: var(--green); color: var(--green); }
+  }
+  @media (max-width: 720px) {
+    .small { height: 44px; }
+  }
+  @media (max-width: 360px) {
+    .large { padding-inline: 14px; font-size: 15px; }
+  }
+</style>

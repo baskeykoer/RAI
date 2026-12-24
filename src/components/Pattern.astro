@@ -1,0 +1,15 @@
+---
+/** Leaf border built from the RAI mark. `flip` turns it upside down for the foot of a section. */
+interface Props { flip?: boolean }
+const { flip } = Astro.props;
+---
+
+<div class:list={['pattern', { flip }]} data-pattern aria-hidden="true"></div>
+
+<style>
+  .pattern {
+    height: 25px;
+    background: url('../assets/svg/pattern.svg') 0 0 / 158.2975px 25px repeat-x;
+  }
+  .flip { transform: scaleY(-1); }
+</style>

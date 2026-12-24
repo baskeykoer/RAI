@@ -1,0 +1,80 @@
+---
+import '@fontsource-variable/inter';
+import '@fontsource-variable/inter/wght-italic.css';
+import '../styles/global.css';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { link, share, site } from '../data/site';
+
+interface Props {
+  title: string;
+  description?: string;
+  /** Picture shown when the page's link is shared, such as on WhatsApp. */
+  image?: string;
+  /** The donate steps use their own small header and no footer. */
+  bare?: boolean;
+}
+const { title, description = site.description, image = link(share.flyer), bare = false } = Astro.props;
+// Apps need the full address of the picture, so set SITE_URL when building for the live site
+const picture = Astro.site ? new URL(image, Astro.site).href : image;
+const fullTitle = `${title} | ${site.name}`;
+---
+
+<!doctype html>
+<html lang="en-NG">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:image" content={picture} />
+    <meta property="og:image:width" content="1080" />
+    <meta property="og:image:height" content="1350" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#274a34" />
+    <link rel="icon" type="image/svg+xml" href={link('/favicon.svg')} />
+    <script is:inline>
+      // Animated elements start hidden. If the script never loads, show them anyway.
+      document.documentElement.classList.add('js');
+      setTimeout(() => window.raiReady || document.documentElement.classList.remove('js'), 4000);
+    </script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    {!bare && <Header />}
+    <slot name="header" />
+    <main id="main" tabindex="-1"><slot /></main>
+    {!bare && <Footer />}
+    <div class="toast" role="status" data-toast></div>
+    <script>
+      import '../scripts/main';
+    </script>
+  </body>
+</html>
+
+<style>
+  main { outline: none; overflow-x: clip; }
+  .toast {
+    position: fixed;
+    bottom: 24px;
+    left: 50%;
+    z-index: 50;
+    width: max-content;
+    max-width: calc(100vw - 40px);
+    padding: 14px 22px;
+    border-radius: 28px;
+    background: var(--ink);
+    color: #fff;
+    font-size: 15px;
+    font-weight: 500;
+    line-height: 22px;
+    opacity: 0;
+    visibility: hidden;
+    transform: translate(-50%, 16px);
+    transition: opacity 0.25s, transform 0.25s, visibility 0.25s;
+  }
+  .toast:global(.show) { opacity: 1; visibility: visible; transform: translate(-50%, 0); }
+</style>

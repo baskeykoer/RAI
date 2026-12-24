@@ -1,0 +1,161 @@
+---
+/** "Share Campaign" window. share.ts opens it from any [data-share] button and does the sharing. */
+import Button from './Button.astro';
+import Icon from './Icon.astro';
+import Instagram from '../assets/svg/share/instagram.svg';
+import LinkedIn from '../assets/svg/share/linkedin.svg';
+import Facebook from '../assets/svg/share/facebook.svg';
+import WhatsApp from '../assets/svg/share/whatsapp.svg';
+import X from '../assets/svg/share/x.svg';
+import Qr from '../assets/svg/share/qr.svg';
+import { link, routes, share } from '../data/site';
+
+const places = [
+  ['instagram', 'Instagram', Instagram],
+  ['linkedin', 'LinkedIn', LinkedIn],
+  ['facebook', 'Facebook', Facebook],
+  ['whatsapp', 'WhatsApp', WhatsApp],
+  ['x', 'X (Twitter)', X],
+] as const;
+---
+
+<dialog
+  class="share"
+  aria-labelledby="share-title"
+  data-share-modal
+  data-page={routes.campaign}
+  data-flyer={link(share.flyer)}
+  data-caption={share.caption}
+  data-short={share.short}
+>
+  <div class="head">
+    <h2 id="share-title">Share Campaign</h2>
+    <button type="button" class="close" aria-label="Close" data-share-close><Icon name="close" size={24} /></button>
+  </div>
+  <div class="places">
+    {places.map(([id, label, Logo]) => (
+      <button type="button" data-share-to={id}><Logo width="24" height="24" aria-hidden="true" />{label}</button>
+    ))}
+    <button type="button" data-share-qr aria-expanded="false" aria-controls="share-qr"><Qr width="24" height="24" aria-hidden="true" />QR Code</button>
+  </div>
+  <div class="qr" id="share-qr" hidden>
+    <canvas role="img" aria-label="QR code that opens the campaign page"></canvas>
+    <div>
+      <p>Scan to open the campaign.</p>
+      <Button variant="quiet" size="small" data-share-qr-save>Save QR code</Button>
+    </div>
+  </div>
+  <p class="note" role="status" data-share-note hidden></p>
+  <div class="link">
+    <label for="share-link">Your Unique Link</label>
+    <div>
+      <input id="share-link" type="text" readonly data-share-link />
+      <Button size="small" icon="copy" data-copy="" data-copy-done="Campaign link copied.">Copy link</Button>
+    </div>
+  </div>
+</dialog>
+
+<style>
+  .share {
+    width: min(600px, calc(100vw - 32px));
+    max-width: none;
+    max-height: calc(100dvh - 32px);
+    margin: auto;
+    padding: 0;
+    overflow-y: auto;
+    border: 0;
+    border-radius: 32px;
+    background: var(--page);
+    color: var(--ink);
+  }
+  .share::backdrop { background: rgb(12 36 18 / 60%); }
+  @media (prefers-reduced-motion: no-preference) {
+    .share[open] { animation: rise 0.3s cubic-bezier(0.2, 0.8, 0.2, 1); }
+    .share[open]::backdrop { animation: fade 0.3s; }
+  }
+  @keyframes rise { from { opacity: 0; translate: 0 28px; } }
+  @keyframes fade { from { opacity: 0; } }
+
+  .head { display: flex; align-items: center; justify-content: space-between; padding: 40px 50px; }
+  h2 { font-size: 28px; font-weight: 600; line-height: 36px; letter-spacing: -0.005em; }
+  .close {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    margin: -4px -10px -4px 0;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: none;
+  }
+  .places {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    padding: 32px 50px;
+    border-top: 1px solid var(--line);
+  }
+  .places button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    height: 66px;
+    padding: 0 8px;
+    border: 1px solid var(--line);
+    border-radius: 20px;
+    background: none;
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.005em;
+    transition: border-color 0.2s, background-color 0.2s;
+  }
+  .places button:hover, .places button[aria-expanded='true'] { border-color: var(--green); background: #fff; }
+  .places :global(svg) { flex: none; }
+
+  .qr { display: flex; align-items: center; gap: 24px; padding: 0 50px 32px; }
+  .qr[hidden] { display: none; }
+  .qr canvas { width: 148px; height: 148px; border: 1px solid var(--line); border-radius: 12px; }
+  .qr p { margin-bottom: 12px; font-size: 14px; line-height: 20px; }
+
+  .note {
+    margin: 0 50px 32px;
+    padding: 14px 16px;
+    border-radius: 12px;
+    background: #eef5ef;
+    font-size: 14px;
+    line-height: 20px;
+  }
+
+  .link { padding: 32px 50px 45px; border-top: 1px solid var(--line); }
+  label { font-size: 16px; line-height: 24px; }
+  .link > div { display: flex; align-items: center; gap: 12px; margin-top: 12px; }
+  input {
+    flex: 1;
+    min-width: 0;
+    height: 45px;
+    padding: 0 16px;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    background: none;
+    color: rgb(0 0 0 / 70%);
+    font: 14px/20px var(--font);
+    text-overflow: ellipsis;
+  }
+
+  @media (max-width: 560px) {
+    .share { border-radius: 28px; }
+    .head { padding: 24px 20px; }
+    h2 { font-size: 24px; line-height: 32px; }
+    .places { grid-template-columns: 1fr 1fr; gap: 10px; padding: 20px; }
+    .places button { height: 58px; }
+    .qr { gap: 16px; padding: 0 20px 20px; }
+    .qr canvas { width: 120px; height: 120px; }
+    .note { margin: 0 20px 20px; }
+    .link { padding: 20px 20px 24px; }
+    .link > div { flex-wrap: wrap; }
+    input { flex-basis: 100%; font-size: 16px; }
+    .link :global(.button) { width: 100%; }
+  }
+</style>

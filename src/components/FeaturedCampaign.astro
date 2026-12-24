@@ -1,0 +1,82 @@
+---
+/** Dark green band with the campaign card. */
+import { Image } from 'astro:assets';
+import Pattern from './Pattern.astro';
+import Button from './Button.astro';
+import Progress from './Progress.astro';
+import flyer from '../assets/images/campaign-flyer.jpg';
+import { campaign, routes } from '../data/site';
+---
+
+<section class="featured striped">
+  <Pattern />
+  <div class="container">
+    <div data-reveal-group>
+      <p class="eyebrow" data-reveal>Featured campaign</p>
+      <h2 class="title" data-reveal>Help us reach our Ramadan goal</h2>
+    </div>
+    <article data-reveal>
+      <div class="photo">
+        <Image src={flyer} alt="RAI Ramadan Food Bank 2027 flyer with a green box of rice, oil and tins" widths={[480, 800, 1215]} sizes="(max-width: 860px) 100vw, 607px" />
+      </div>
+      <div class="info">
+        <div>
+          <span class="tag">Active campaign</span>
+          <h3 class="title">{campaign.title}</h3>
+          <p>{campaign.summary}</p>
+        </div>
+        <Progress />
+        <div class="actions">
+          <Button href={routes.campaign} variant="lemon">View details</Button>
+          <Button href={routes.donate}>Donate Now</Button>
+        </div>
+      </div>
+    </article>
+  </div>
+  <Pattern flip />
+</section>
+
+<style>
+  .featured { --stripe: rgb(16 16 16 / 30%); background-color: var(--green-footer); }
+  .container { padding-block: 100px; }
+  .eyebrow { margin-bottom: 12px; color: var(--lemon); }
+  [data-reveal-group] { text-align: center; }
+  .info > div:first-child { min-height: 258px; }
+  h2 { color: #fff; font-size: 48px; }
+  article {
+    display: grid;
+    grid-template-columns: 607fr 591fr;
+    min-height: 630px;
+    margin-top: 64px;
+    background: #fff;
+  }
+  .photo { position: relative; overflow: hidden; }
+  .photo img { position: absolute; width: 100%; height: 100%; object-fit: cover; object-position: top; }
+  .info {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 60px;
+    padding: 48px 70px;
+  }
+  .tag { padding-inline: 12px; }
+  h3 { margin-block: 12px; text-wrap: wrap; }
+  .info p { color: var(--muted-green); font-size: 16px; line-height: 24px; }
+  .actions { display: flex; gap: 12px; }
+  .actions :global(.button:last-child) { flex: 1; padding-inline: 16px; }
+
+  @media (max-width: 1180px) {
+    article { grid-template-columns: 1fr 1fr; }
+    .info { padding: 32px; gap: 40px; }
+    .actions { flex-wrap: wrap; }
+    .actions :global(.button) { flex: 1; }
+  }
+  @media (max-width: 860px) {
+    .container { padding-block: 64px; }
+    h2 { font-size: 34px; }
+    article { grid-template-columns: 1fr; margin-top: 32px; }
+    .photo { height: auto; aspect-ratio: 607 / 628; max-height: 520px; }
+    .info { padding: 28px 20px; gap: 32px; }
+    .info > div:first-child { min-height: 0; }
+  }
+</style>

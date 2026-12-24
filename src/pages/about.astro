@@ -1,0 +1,184 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import Cta from '../components/Cta.astro';
+import Icon from '../components/Icon.astro';
+import halaqah from '../assets/images/halaqah.jpg';
+import congregation from '../assets/images/congregation.jpg';
+import outreach from '../assets/images/outreach.jpg';
+import lastRamadan from '../assets/images/poster-last-ramadan.jpg';
+import whyWait from '../assets/images/poster-why-wait.jpg';
+import justDonate from '../assets/images/poster-just-donate.jpg';
+import homes from '../assets/images/poster-300-homes.jpg';
+import kitchens from '../assets/images/poster-300-kitchens.jpg';
+
+const photos = [
+  { side: 'left', image: halaqah, alt: 'Sisters sitting together on a mosque carpet, talking and smiling' },
+  { side: 'middle', image: congregation, alt: 'A large gathering of women seated in a mosque' },
+  { side: 'right', image: outreach, alt: 'A sister handing a food parcel to an older woman' },
+];
+
+/** RAI's campaign posters. */
+const posters = [
+  { image: lastRamadan, alt: 'Poster: Your donation from last Ramadan, shown as a calendar of giving days' },
+  { image: whyWait, alt: 'Poster: Why should we wait until Ramadan to help families prepare for Ramadan?' },
+  { image: justDonate, alt: 'Poster: Just donate' },
+  { image: homes, alt: 'Poster: Help us put food in 300 homes before Ramadan' },
+  { image: kitchens, alt: 'Poster: Imagine 300 kitchens filled before Ramadan' },
+];
+
+const beliefs = [
+  ['favourite', 'Faith comes first.'],
+  ['users', 'Sisterhood makes us stronger.'],
+  ['book', 'Knowledge should inspire action.'],
+  ['hand', 'No act of kindness is too small.'],
+  ['shield', 'Trust is an Amānah.'],
+  ['plant', 'Goodness grows when shared.'],
+] as const;
+---
+
+<Base title="About us">
+  <section class="hero container">
+    <span class="tag" data-intro>About Us</span>
+    <h1 class="display" data-intro>Learn, grow and serve together</h1>
+  </section>
+
+  <div class="photos" data-fan="380">
+    {photos.map(({ side, image, alt }) => (
+      <div class={side} data-side={side}>
+        <Image src={image} alt={alt} widths={[400, 720, 1024]} sizes="(max-width: 720px) 47vw, 351px" loading="eager" />
+      </div>
+    ))}
+  </div>
+
+  <section class="text story">
+    <div data-reveal>
+      <h2 class="heading">Our Story</h2>
+      <p>Rawdatul Akhawat Initiative was founded on a simple belief: goodness grows when we grow together.</p>
+      <p>We believe every sister deserves a safe and supportive space to learn, strengthen her relationship with Allah, and build meaningful connections with others who share her values.</p>
+      <p>But our purpose extends beyond sisterhood. We recognise that the knowledge we gain, the bonds we build, and the faith we nurture should inspire us to serve others.<br />Through beneficial gatherings, Islamic learning, meaningful sisterhood and humanitarian initiatives, we are building a community where personal growth becomes a means of collective goodness.</p>
+      <p>We are not just growing for ourselves. We are growing to serve.<br />Growing together. Serving with purpose.</p>
+    </div>
+    <div data-reveal>
+        <h2 class="heading">Our Mission</h2>
+        <p>To nurture a sisterhood rooted in faith, strengthened through beneficial knowledge, and committed to serving humanity for the sake of Allah.</p>
+      </div>
+      <div data-reveal>
+        <h2 class="heading">Our Vision</h2>
+        <p>A thriving community of Muslim women whose faith, knowledge and compassion inspire positive and lasting change in society.</p>
+      </div>
+  </section>
+
+  <div class="strip posters" tabindex="0" role="region" aria-label="Campaign posters" data-speed="40">
+    <ul>
+      {posters.map(({ image, alt }) => (
+        <li><Image src={image} alt={alt} widths={[400, 800, 1200]} sizes="(max-width: 720px) 280px, 400px" /></li>
+      ))}
+    </ul>
+  </div>
+
+  <section class="text">
+    <div data-reveal>
+      <h2 class="heading">Our Work in Action</h2>
+      <p>From nurturing faith within our sisterhood to extending compassion beyond it, we are committed to making goodness a part of everyday life.</p>
+      <ul class="list">
+        <li>Creating spaces for beneficial Islamic learning and spiritual growth.</li>
+        <li>Building meaningful connections and a supportive community for sisters.</li>
+        <li>Bringing relief and hope to vulnerable households through humanitarian initiatives.</li>
+      </ul>
+      <p>And by the permission of Allah, we are only getting started.</p>
+    </div>
+    <div>
+      <h2 class="heading" data-reveal>Our Belief</h2>
+      <ul class="beliefs" data-reveal-group>
+        {beliefs.map(([icon, text]) => <li data-reveal><Icon name={icon} /><span>{text}</span></li>)}
+      </ul>
+    </div>
+  </section>
+
+  <Cta />
+</Base>
+
+<style>
+  .hero h1 { max-width: 631px; font-size: 80px; letter-spacing: -0.02em; }
+
+  .photos {
+    display: flex;
+    justify-content: center;
+    gap: 0;
+    margin-block: 168px 156px;
+    overflow-x: clip;
+    overflow-y: visible;
+  }
+  .photos > div { width: 351px; }
+  .photos img { width: 100%; height: 310px; border-radius: 28.5px; object-fit: cover; }
+  .left { rotate: -5.9deg; }
+  .middle { z-index: 1; margin: -12px -21px 0 -14px; rotate: 4.1deg; }
+  .right { z-index: 2; rotate: -6.2deg; }
+
+  .text {
+    display: grid;
+    gap: 60px;
+    max-width: calc(840px + 2 * var(--gutter));
+    margin-inline: auto;
+    padding-inline: var(--gutter);
+  }
+  .heading { margin-bottom: 12px; }
+  .text p, .list { font-size: 20px; line-height: 32px; }
+  .story { gap: 70px; }
+  .story p { font-size: 24px; }
+  .text p + p, .text .list + p, .text p + .list { margin-top: 32px; }
+  .list { padding-left: 30px; list-style: disc; }
+
+  .posters { margin-block: 138px; }
+  .posters ul { gap: 16px; }
+  .posters img {
+    width: 400px;
+    height: 500px;
+    border: 1px solid var(--green);
+    border-radius: 32px;
+    object-fit: cover;
+  }
+
+  .beliefs {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    margin-top: 24px;
+  }
+  .beliefs li {
+    display: grid;
+    align-content: start;
+    gap: 14px;
+    min-height: 150px;
+    padding: 32px;
+    border-radius: 24px;
+    background: var(--cream);
+    font-size: 16px;
+    font-weight: 500;
+    letter-spacing: -0.01em;
+    line-height: 24px;
+  }
+
+  @media (max-width: 1100px) {
+    .photos > div { width: 33vw; }
+    .photos img { height: 29vw; }
+  }
+  @media (max-width: 720px) {
+    .hero h1 { font-size: clamp(42px, 12.6vw, 60px); }
+    .photos { margin-block: 56px 80px; }
+    .photos > div { flex: none; width: 47vw; }
+    .photos img { height: 48vw; border-radius: 18px; }
+    .middle { margin-inline: -7vw; }
+    .text { gap: 48px; }
+    .text p, .list { font-size: 18px; line-height: 29px; }
+    .story p { font-size: 19px; line-height: 29px; }
+    .text p + p, .text .list + p, .text p + .list { margin-top: 22px; }
+    .list { padding-left: 22px; }
+    .list li + li { margin-top: 8px; }
+    .posters { margin-block: 60px; }
+    .posters img { width: 280px; height: 350px; border-radius: 24px; }
+    .beliefs { grid-template-columns: 1fr 1fr; gap: 12px; }
+    .beliefs li { min-height: 132px; padding: 22px 20px; border-radius: 20px; }
+  }
+</style>
