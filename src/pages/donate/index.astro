@@ -11,20 +11,12 @@ import { bank, routes } from '../../data/site';
     <p class="intro">Copy the details below into your banking app. Every contribution goes to the Ramadan Food Bank.</p>
   </div>
 
-  <div class="alert">
-    <Icon name="info" />
-    <div>
-      <p><strong>You complete the transfer in your own bank app</strong></p>
-      <p>This website does not take payments. We will never ask for card details, PINs or OTPs.</p>
-    </div>
-  </div>
-
   {!bank.confirmed && (
     <div class="alert sample">
       <Icon name="info" />
       <div>
-        <p><strong>Sample details. Please do not transfer yet</strong></p>
-        <p>RAI is confirming its account. The details below are placeholders.</p>
+        <p><strong>Please do not transfer yet</strong></p>
+        <p>RAI is confirming the account number below.</p>
       </div>
     </div>
   )}
@@ -36,13 +28,21 @@ import { bank, routes } from '../../data/site';
       <dt>Account number</dt>
       <dd class="number">
         {bank.accountNumber}
-        <Button variant="quiet" size="small" icon="copy" data-copy={bank.accountNumber} aria-label="Copy account number">Copy</Button>
+        <Button variant="quiet" size="small" icon="copy" data-copy={bank.accountNumber} class="copy" aria-label="Copy account number">Copy</Button>
       </dd>
     </div>
     <div><dt>Currency</dt><dd>{bank.currency}</dd></div>
   </dl>
 
   <Button href={routes.thanks} full>Payment done</Button>
+
+  <div class="alert">
+    <Icon name="info" />
+    <div>
+      <p><strong>You complete the transfer in your own bank app</strong></p>
+      <p>This website does not take payments. We will never ask for card details, PINs or OTPs.</p>
+    </div>
+  </div>
 </DonateStep>
 
 <style>
@@ -52,14 +52,14 @@ import { bank, routes } from '../../data/site';
     gap: 12px;
     padding: 16px;
     border-radius: 12px;
-    background: var(--mist);
+    background: #eef5ef;
     font-size: 14px;
     line-height: 20px;
   }
   .alert > :global(svg) { flex: none; }
   .alert strong { font-weight: 600; }
   .alert p + p { margin-top: 2px; color: var(--muted); }
-  .sample { margin-top: -8px; background: #fff3d6; }
+  .sample { background: #fff3d6; }
 
   dl { border: 1px solid var(--line); border-radius: var(--radius); }
   dl > div { padding: 20px; }

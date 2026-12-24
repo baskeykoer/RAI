@@ -30,13 +30,27 @@ export function startMotion() {
       });
     });
 
-    // Photo strips drift sideways with the page
-    all('[data-drift]').forEach((el) => {
-      const distance = Number(el.dataset.drift) * (wide ? 1 : 0.4);
-      gsap.fromTo(el, { x: distance }, {
-        x: -distance, ease: 'none',
-        scrollTrigger: { trigger: el, start: 'top bottom', end: 'bottom top', scrub: 0.6 },
-      });
+    // Typewriter: the line is typed out behind a caret. Screen readers get the whole sentence.
+    all('[data-type]').forEach((el) => {
+      const text = el.textContent!.trim();
+      el.innerHTML = '<span class="sr-only"></span><span aria-hidden="true"><span></span><i class="caret"></i><span style="visibility:hidden"></span></span>';
+      const [whole, , typed, rest] = el.querySelectorAll('span');
+      whole.textContent = text;
+      rest.textContent = text;
+      const caret = el.querySelector('.caret');
+      const progress = { letters: 0 };
+      gsap.timeline({ scrollTrigger: { trigger: el, start: 'top 85%' } })
+        .set(caret, { opacity: 1 })
+        .to(progress, {
+          letters: text.length, duration: text.length * 0.04, ease: 'none',
+          onUpdate: () => {
+            const count = Math.round(progress.letters);
+            typed.textContent = text.slice(0, count);
+            rest.textContent = text.slice(count);
+          },
+        }, 0.3)
+        .to(caret, { opacity: 0, duration: 0.01, repeat: 5, yoyo: true, repeatDelay: 0.4 })
+        .set(caret, { opacity: 0 });
     });
 
     // Leaf borders slide by one repeat of the pattern
@@ -52,14 +66,6 @@ export function startMotion() {
       gsap.fromTo(img, { yPercent: -4, scale: 1.1 }, {
         yPercent: 4, ease: 'none',
         scrollTrigger: { trigger: img.parentElement, start: 'top bottom', end: 'bottom top', scrub: true },
-      });
-    });
-
-    // Corner squares pop on when a frame arrives
-    all('[data-frame]').forEach((frame) => {
-      gsap.from(all(':scope > i', frame), {
-        scale: 0, duration: 0.45, delay: 0.25, stagger: 0.07, ease: 'back.out(2.5)',
-        scrollTrigger: { trigger: frame, start: 'top 85%' },
       });
     });
 
@@ -85,6 +91,49 @@ export function startMotion() {
         .from(middle, { y: 60, opacity: 0, duration: 0.7, ease: 'power3.out' })
         .from(left, { x: shift, rotation: 0, opacity: 0, transformOrigin: '50% 100%' }, 0.25)
         .from(right, { x: -shift, rotation: 0, opacity: 0, transformOrigin: '50% 100%' }, 0.25);
+    });
+
+    // Call to action: the pointer presses the card, then the amount and ring count up
+    all('[data-cta]').forEach((el) => {
+      const card = el.querySelector<HTMLElement>('[data-cta-card]')!;
+      const pointer = el.querySelector('[data-cta-pointer]');
+      const ring = el.querySelector('[data-cta-ring]');
+      const percent = el.querySelector('[data-cta-percent]')!;
+      const amount = el.querySelector<HTMLElement>('[data-cta-amount]')!;
+      const goal = Number(amount.dataset.ctaAmount);
+      const count = { part: 0 };
+      const draw = () => {
+        amount.textContent = `₦${Math.round(goal * count.part).toLocaleString('en-NG')}`;
+        percent.textContent = `${Math.round(count.part * 100)}%`;
+        gsap.set(ring, { attr: { 'stroke-dasharray': `${count.part * 100} 100` }, opacity: count.part ? 1 : 0 });
+      };
+      draw();
+
+      const press = gsap.timeline({ paused: true })
+        .fromTo(pointer, { x: 90, y: 90 }, { x: 0, y: 0, duration: 0.7, ease: 'power3.out' })
+        .to(pointer, { scale: 0.82, duration: 0.12, yoyo: true, repeat: 1, transformOrigin: '30% 10%' })
+        .to(card, { scale: 0.97, duration: 0.12, yoyo: true, repeat: 1 }, '<')
+        .fromTo(count, { part: 0 }, { part: 1, duration: 2.2, ease: 'power2.out', onUpdate: draw }, '<0.12');
+
+      ScrollTrigger.create({ trigger: card, start: 'top 75%', once: true, onEnter: () => press.play() });
+      card.addEventListener('click', () => press.restart());
+    });
+
+    // Thank-you screen: confetti bursts from the thumbs-up, then sways and settles
+    all('[data-confetti]').forEach((el) => {
+      const pieces = all(':scope > g', el);
+      const [x, y] = [425, 170];
+      gsap.timeline({ delay: 0.35 })
+        .from('[data-thumb]', { scale: 0, rotation: -35, duration: 0.7, ease: 'back.out(2)' }, 0)
+        .from(pieces, {
+          x: (i) => x - Number(pieces[i].dataset.x), y: (i) => y - Number(pieces[i].dataset.y),
+          scale: 0, rotation: () => gsap.utils.random(-540, 540), transformOrigin: '50% 50%',
+          duration: () => gsap.utils.random(0.9, 1.6), ease: 'expo.out',
+        }, 0.3)
+        .to(pieces, {
+          y: () => `+=${gsap.utils.random(10, 26)}`, rotation: () => `+=${gsap.utils.random(-70, 70)}`,
+          duration: 1.1, ease: 'sine.inOut', repeat: 3, yoyo: true, stagger: { amount: 0.4, from: 'random' },
+        }, 1.4);
     });
 
     // Positions depend on image and font sizes, so measure again once they are in

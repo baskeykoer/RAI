@@ -1,16 +1,9 @@
 ---
-import Logo from '../assets/svg/logo-reversed.svg';
+import Logo from '../assets/svg/logo-footer.svg';
 import Icon from './Icon.astro';
 import Pattern from './Pattern.astro';
-import { routes, site } from '../data/site';
+import { site } from '../data/site';
 
-const links = [
-  ['About RAI', routes.about],
-  ['Our Work', routes.work],
-  ['Updates', routes.updates],
-  ['Ramadan Food Bank', routes.campaign],
-  ['Contact', `${routes.involved}#contact`],
-];
 const socials = [
   ['x', 'X', site.social.x],
   ['instagram', 'Instagram', site.social.instagram],
@@ -19,156 +12,52 @@ const socials = [
 ] as const;
 ---
 
-<footer class="footer">
+<footer class="footer striped">
   <Pattern />
-  <div class="grid">
-    <div class="columns">
-      <div class="about">
-        <Logo role="img" aria-label={site.name} />
-        <p>{site.description}</p>
-        <a href={routes.involved}>Join our Community</a>
-      </div>
-      <nav aria-label="Footer">
-        <p>Explore:</p>
-        {links.map(([label, href]) => <a href={href}>{label}</a>)}
-      </nav>
-      <ul>
-        {socials.map(([icon, label, href]) => (
-          <li>
-            {href
-              ? <a href={href} aria-label={label}><Icon name={icon} /></a>
-              : <button type="button" aria-label={label} data-soon={`Our ${label} link is coming soon.`}><Icon name={icon} /></button>}
-          </li>
-        ))}
-      </ul>
-    </div>
-    <div class="legal">
-      <p>© 2026 {site.name}</p>
-      <button type="button" data-soon="The privacy notice is coming soon.">Privacy Notice</button>
-    </div>
+  <div class="inner">
+    <Logo role="img" aria-label={site.name} />
+    <ul>
+      {socials.map(([icon, label, href]) => (
+        <li>
+          {href
+            ? <a href={href} aria-label={label}><Icon name={icon} /></a>
+            : <button type="button" aria-label={label} data-soon={`Our ${label} link is coming soon.`}><Icon name={icon} /></button>}
+        </li>
+      ))}
+    </ul>
+    <p>© 2026 {site.name}</p>
   </div>
 </footer>
 
 <style>
-  .footer {
-    --rule: rgb(255 255 255 / 10%);
-    position: relative;
-    overflow: hidden;
-    background: var(--green-footer);
-    color: #fff;
-    font-size: 14px;
-    line-height: 20px;
-  }
-  .grid {
-    position: relative;
-    max-width: 1280px;
-    margin-inline: auto;
-    padding: 215px 0 73px;
-    border-inline: 1px solid var(--rule);
-  }
-  .columns,
-  .legal {
-    position: relative;
-    padding: 60px;
-  }
-  /* Horizontal rules run the full width of the page */
-  .columns::before,
-  .legal::before,
-  .legal::after {
-    content: '';
-    position: absolute;
-    top: 0;
-    left: 50%;
-    width: 100vw;
-    height: 1px;
-    background: var(--rule);
-    transform: translateX(-50%);
-  }
-  .legal::after { top: auto; bottom: 0; }
-
-  .columns {
+  .footer { --stripe: rgb(16 16 16 / 14%); background-color: var(--green-footer); color: #fff; }
+  .inner {
     display: grid;
-    grid-template-columns: 579px 275px 1fr;
-    align-items: center;
-    min-height: 300px;
+    justify-items: center;
+    gap: 64px;
+    padding: 96px var(--gutter) 98px;
   }
-  .about {
-    display: grid;
-    justify-items: start;
-    gap: 16px;
-    max-width: 509px;
-  }
-  .about a {
-    color: var(--lemon);
-    font-size: 18px;
-    font-style: italic;
-    font-weight: 600;
-    line-height: 26px;
-  }
-  nav {
-    display: grid;
-    align-content: center;
-    align-self: stretch;
-    justify-items: start;
-    gap: 12px;
-    margin-block: -56px;
-    padding-left: 69px;
-    border-inline: 1px solid var(--rule);
-  }
-  nav p { color: var(--lemon); font-weight: 600; }
-  a:hover, .legal button:hover { text-decoration: underline; text-underline-offset: 4px; }
-
-  ul {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 12px;
-    width: 237px;
-    margin-left: auto;
-  }
+  ul { display: flex; gap: 12px; }
   ul a, ul button {
     display: grid;
     place-items: center;
     width: 112px;
     height: 80px;
-    border: 2.23px solid var(--rule);
+    padding: 0;
+    border: 2.23px solid rgb(255 255 255 / 10%);
     border-radius: 72px;
     background: none;
-    color: rgb(255 255 255 / 50%);
+    color: #fff;
     transition: color 0.2s, border-color 0.2s;
   }
   ul a:hover, ul button:hover { border-color: var(--lemon); color: var(--lemon); }
+  p { color: rgb(255 255 255 / 70%); font-size: 16px; line-height: 24px; text-align: center; }
 
-  .legal {
-    display: flex;
-    justify-content: space-between;
-    gap: 16px;
-    color: rgb(255 255 255 / 70%);
-    font-size: 16px;
-    line-height: 24px;
-  }
-  .legal button { padding: 0; border: 0; background: none; }
-
-  @media (max-width: 1290px) {
-    .grid { margin-inline: var(--gutter); }
-    .columns { grid-template-columns: 1fr auto auto; gap: 40px; }
-    nav { padding-inline: 40px; }
-  }
-  @media (max-width: 960px) {
-    .columns { grid-template-columns: 1fr 1fr; padding: 48px 32px; }
-    .about { grid-column: 1 / -1; max-width: none; }
-    nav { margin: 0; padding: 0; border: 0; }
-    ul { margin-left: 0; }
-    .legal { padding: 32px; }
-  }
   @media (max-width: 720px) {
-    .grid { margin-inline: 0; padding: 215px 0 40px; border: 0; }
-    .columns { grid-template-columns: 1fr; padding: 48px var(--gutter); }
-    nav { gap: 0; }
-    nav a { padding-block: 10px; }
-    ul { width: auto; }
-    ul li { flex: 1 1 40%; }
-    ul a, ul button { width: 100%; height: 64px; }
-    .legal { flex-direction: column; padding: 28px var(--gutter); font-size: 14px; }
-    .legal button { min-height: 32px; text-align: left; }
+    .inner { gap: 48px; padding-block: 72px 64px; }
+    ul { gap: 8px; width: 100%; max-width: 420px; }
+    ul li { flex: 1; }
+    ul a, ul button { width: 100%; height: 60px; }
+    p { font-size: 14px; }
   }
 </style>

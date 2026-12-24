@@ -3,10 +3,9 @@
 import Base from './Base.astro';
 import Logo from '../assets/svg/logo.svg';
 import Button from '../components/Button.astro';
-import { routes, whatsappLink } from '../data/site';
+import { routes } from '../data/site';
 
 interface Props { title: string }
-const whatsapp = whatsappLink('Assalamu alaykum, I have a question about my transfer to the Ramadan Food Bank.');
 ---
 
 <Base title={Astro.props.title} bare>
@@ -16,10 +15,6 @@ const whatsapp = whatsappLink('Assalamu alaykum, I have a question about my tran
   </header>
   <div class="column">
     <slot />
-    <div class="help">
-      <p>Questions, or want to share proof of transfer? Message the team.</p>
-      <Button href={whatsapp} soon="Our WhatsApp number is coming soon." variant="quiet" size="small" icon="chat">Message us on WhatsApp</Button>
-    </div>
   </div>
 </Base>
 
@@ -41,8 +36,6 @@ const whatsapp = whatsappLink('Assalamu alaykum, I have a question about my tran
     margin-inline: auto;
     padding: 48px 20px 80px;
   }
-  .help { display: grid; justify-items: center; gap: 12px; text-align: center; }
-  .help p { color: var(--muted-green); font-size: 14px; line-height: 20px; }
   @media (max-width: 860px) {
     header { height: 72px; padding-inline: var(--gutter); }
     .column { padding-top: 32px; }

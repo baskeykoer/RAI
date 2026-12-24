@@ -29,13 +29,15 @@ set `BASE_PATH`, for example `BASE_PATH=/RAI npm run build`.
 ## Before launch
 
 Edit [`src/data/site.ts`](src/data/site.ts). It holds the bank details, WhatsApp number, social
-links, campaign figures and FAQs. They are placeholders for now.
+links, campaign figures and FAQs. Check every figure before launch.
 
 - Set `bank.confirmed` to `true` once the bank details are checked. This removes the "do not transfer yet" notice.
 - Add the WhatsApp number and social links. Their buttons say "coming soon" while they are empty.
-- The coloured boxes on About and Our Work accept a photo: add `image` and `alt` in that page's list.
 
 ## Animation
 
-Scroll animation lives in [`src/scripts/motion.ts`](src/scripts/motion.ts) (GSAP ScrollTrigger).
-It is switched off for visitors who ask their device for reduced motion.
+- [`src/scripts/motion.ts`](src/scripts/motion.ts): scroll animation, typewriter line, call to action count and confetti (GSAP).
+- [`src/scripts/carousel.ts`](src/scripts/carousel.ts): the Home and About carousels. Set the pace with `data-speed` (pixels a second).
+- [`src/scripts/steps.ts`](src/scripts/steps.ts): the ring countdown in "Giving is simple here".
+
+Visitors who ask their device for reduced motion get the finished state, with no autoplay.

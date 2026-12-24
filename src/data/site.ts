@@ -16,10 +16,10 @@ export const site = {
 };
 
 export const bank = {
-  /** Set to true once RAI has checked every line below. It removes the "sample details" warning. */
+  /** Set to true once RAI has checked every line below. It removes the "do not transfer yet" notice. */
   confirmed: false,
   bankName: 'Jaiz Bank',
-  accountName: 'To be confirmed by RAI',
+  accountName: 'Akintola Mubshiroh Olanike',
   accountNumber: '0123456789',
   currency: 'Nigerian Naira (NGN)',
 };
@@ -34,9 +34,6 @@ export const campaign = {
   updated: '10 December 2026',
   donors: 12,
   daysLeft: 65,
-  target: '₦10,000,000',
-  targetNote: 'Enough to prepare food packs for 300 families during Ramadan.',
-  period: '1 Feb – 30 Mar 2027',
 };
 
 export const faqs = Array.from({ length: 5 }, () => ({
@@ -54,7 +51,6 @@ export const routes = {
   home: link('/'),
   about: link('/about/'),
   work: link('/our-work/'),
-  updates: link('/#updates'),
   involved: link('/get-involved/'),
   campaign: link('/ramadan-food-bank/'),
   donate: link('/donate/'),

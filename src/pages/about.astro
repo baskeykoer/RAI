@@ -1,13 +1,16 @@
 ---
+import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
-import Button from '../components/Button.astro';
 import Cta from '../components/Cta.astro';
-import Frame from '../components/Frame.astro';
 import Icon from '../components/Icon.astro';
 import halaqah from '../assets/images/halaqah.jpg';
 import congregation from '../assets/images/congregation.jpg';
 import outreach from '../assets/images/outreach.jpg';
-import { routes } from '../data/site';
+import lastRamadan from '../assets/images/poster-last-ramadan.jpg';
+import whyWait from '../assets/images/poster-why-wait.jpg';
+import justDonate from '../assets/images/poster-just-donate.jpg';
+import homes from '../assets/images/poster-300-homes.jpg';
+import kitchens from '../assets/images/poster-300-kitchens.jpg';
 
 const photos = [
   { side: 'left', image: halaqah, alt: 'Sisters sitting together on a mosque carpet, talking and smiling' },
@@ -15,12 +18,13 @@ const photos = [
   { side: 'right', image: outreach, alt: 'A sister handing a food parcel to an older woman' },
 ];
 
-/** Give a box an `image` (and `alt`) to replace its colour with a photo. */
-const collage = [
-  { area: 'a', background: '#f8d8d8' },
-  { area: 'b', background: '#ffe7a5' },
-  { area: 'c', background: '#ccf6c5' },
-  { area: 'd', background: '#c3ecf6' },
+/** RAI's campaign posters. */
+const posters = [
+  { image: lastRamadan, alt: 'Poster: Your donation from last Ramadan, shown as a calendar of giving days' },
+  { image: whyWait, alt: 'Poster: Why should we wait until Ramadan to help families prepare for Ramadan?' },
+  { image: justDonate, alt: 'Poster: Just donate' },
+  { image: homes, alt: 'Poster: Help us put food in 300 homes before Ramadan' },
+  { image: kitchens, alt: 'Poster: Imagine 300 kitchens filled before Ramadan' },
 ];
 
 const beliefs = [
@@ -42,12 +46,12 @@ const beliefs = [
   <div class="photos" data-fan="380">
     {photos.map(({ side, image, alt }) => (
       <div class={side} data-side={side}>
-        <Frame image={image} alt={alt} border={3.4} corner={26} sizes="(max-width: 720px) 45vw, 394px" eager />
+        <Image src={image} alt={alt} widths={[400, 720, 1024]} sizes="(max-width: 720px) 47vw, 351px" loading="eager" />
       </div>
     ))}
   </div>
 
-  <section class="text">
+  <section class="text story">
     <div data-reveal>
       <h2 class="heading">Our Story</h2>
       <p>Rawdatul Akhawat Initiative was founded on a simple belief: goodness grows when we grow together.</p>
@@ -55,8 +59,7 @@ const beliefs = [
       <p>But our purpose extends beyond sisterhood. We recognise that the knowledge we gain, the bonds we build, and the faith we nurture should inspire us to serve others.<br />Through beneficial gatherings, Islamic learning, meaningful sisterhood and humanitarian initiatives, we are building a community where personal growth becomes a means of collective goodness.</p>
       <p>We are not just growing for ourselves. We are growing to serve.<br />Growing together. Serving with purpose.</p>
     </div>
-    <div class="two" data-reveal-group>
-      <div data-reveal>
+    <div data-reveal>
         <h2 class="heading">Our Mission</h2>
         <p>To nurture a sisterhood rooted in faith, strengthened through beneficial knowledge, and committed to serving humanity for the sake of Allah.</p>
       </div>
@@ -64,13 +67,14 @@ const beliefs = [
         <h2 class="heading">Our Vision</h2>
         <p>A thriving community of Muslim women whose faith, knowledge and compassion inspire positive and lasting change in society.</p>
       </div>
-    </div>
   </section>
 
-  <div class="collage" data-reveal-group>
-    {collage.map(({ area, ...frame }) => (
-      <div style={`grid-area:${area}`} data-reveal><Frame {...frame} color="#1e1e1e" border={3.6} corner={22} /></div>
-    ))}
+  <div class="strip posters" tabindex="0" role="region" aria-label="Campaign posters" data-speed="40">
+    <ul>
+      {posters.map(({ image, alt }) => (
+        <li><Image src={image} alt={alt} widths={[400, 800, 1200]} sizes="(max-width: 720px) 280px, 400px" /></li>
+      ))}
+    </ul>
   </div>
 
   <section class="text">
@@ -92,10 +96,7 @@ const beliefs = [
     </div>
   </section>
 
-  <Cta heading="Let's Do Good, Together." body={['Whether through your time, knowledge, skills or generosity, there is always a way to be part of the goodness we are building.']}>
-    <Button href={routes.involved}>Get Involved</Button>
-    <Button href={routes.campaign} variant="outline">Support Our Work</Button>
-  </Cta>
+  <Cta />
 </Base>
 
 <style>
@@ -104,14 +105,15 @@ const beliefs = [
   .photos {
     display: flex;
     justify-content: center;
-    margin-block: 130px 134px;
+    gap: 0;
+    margin-block: 168px 156px;
     overflow-x: clip;
     overflow-y: visible;
   }
-  .photos > div { width: 394px; }
-  .photos :global(.frame) { height: 348px; }
+  .photos > div { width: 351px; }
+  .photos img { width: 100%; height: 310px; border-radius: 28.5px; object-fit: cover; }
   .left { rotate: -5.9deg; }
-  .middle { z-index: 1; margin-inline: -9px; rotate: 4.1deg; }
+  .middle { z-index: 1; margin: -12px -21px 0 -14px; rotate: 4.1deg; }
   .right { z-index: 2; rotate: -6.2deg; }
 
   .text {
@@ -123,19 +125,20 @@ const beliefs = [
   }
   .heading { margin-bottom: 12px; }
   .text p, .list { font-size: 20px; line-height: 32px; }
+  .story { gap: 70px; }
+  .story p { font-size: 24px; }
   .text p + p, .text .list + p, .text p + .list { margin-top: 32px; }
   .list { padding-left: 30px; list-style: disc; }
-  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
 
-  .collage {
-    display: grid;
-    grid-template: 'a b b' 282px 'a c d' 282px / 492fr 319.5fr 319.5fr;
-    gap: 35px;
-    max-width: 1240px;
-    margin: 120px auto;
-    padding-inline: 20px;
+  .posters { margin-block: 138px; }
+  .posters ul { gap: 16px; }
+  .posters img {
+    width: 400px;
+    height: 500px;
+    border: 1px solid var(--green);
+    border-radius: 32px;
+    object-fit: cover;
   }
-  .collage :global(.frame) { height: 100%; }
 
   .beliefs {
     display: grid;
@@ -151,34 +154,31 @@ const beliefs = [
     padding: 32px;
     border-radius: 24px;
     background: var(--cream);
-    color: var(--green);
     font-size: 16px;
+    font-weight: 500;
+    letter-spacing: -0.01em;
     line-height: 24px;
   }
-  .text + :global(.cta) { margin-top: 163px; }
 
-  @media (max-width: 1240px) {
+  @media (max-width: 1100px) {
     .photos > div { width: 33vw; }
-    .photos :global(.frame) { height: 29vw; }
-    .collage { grid-template-rows: 22vw 22vw; padding-inline: 40px; }
+    .photos img { height: 29vw; }
   }
   @media (max-width: 720px) {
     .hero h1 { font-size: clamp(42px, 12.6vw, 60px); }
     .photos { margin-block: 56px 80px; }
     .photos > div { flex: none; width: 47vw; }
-    .photos :global(.frame) { height: 50vw; }
-    .photos :global(.frame > i) { --s: 16px; --b: 2.4px; }
+    .photos img { height: 48vw; border-radius: 18px; }
     .middle { margin-inline: -7vw; }
     .text { gap: 48px; }
     .text p, .list { font-size: 18px; line-height: 29px; }
+    .story p { font-size: 19px; line-height: 29px; }
     .text p + p, .text .list + p, .text p + .list { margin-top: 22px; }
     .list { padding-left: 22px; }
     .list li + li { margin-top: 8px; }
-    .two { grid-template-columns: 1fr; gap: 48px; }
-    .collage { grid-template: 'b b' 38vw 'a c' 30vw 'a d' 30vw / 1fr 1fr; gap: 24px; margin-block: 72px; padding-inline: 30px; }
-    .collage :global(.frame > i) { --s: 16px; --b: 2.6px; }
+    .posters { margin-block: 60px; }
+    .posters img { width: 280px; height: 350px; border-radius: 24px; }
     .beliefs { grid-template-columns: 1fr 1fr; gap: 12px; }
     .beliefs li { min-height: 132px; padding: 22px 20px; border-radius: 20px; }
-    .text + :global(.cta) { margin-top: 82px; }
   }
 </style>

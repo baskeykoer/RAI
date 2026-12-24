@@ -1,0 +1,106 @@
+---
+/** The three small screens beside the giving steps. steps.ts shows the one that matches the active step. */
+import Icon from './Icon.astro';
+import Progress from './Progress.astro';
+import { bank } from '../data/site';
+---
+
+<div class="screens" aria-hidden="true">
+  <div class="screen one on" data-screen>
+    <p class="name">RAI Ramadan Food Bank</p>
+    <div class="box"><Progress stacked still /></div>
+    <span class="pill">Donate Now</span>
+  </div>
+  <div class="screen two" data-screen>
+    <div class="box">
+      <p><small>Bank name</small>{bank.bankName}</p>
+      <p><small>Account name</small>{bank.accountName}</p>
+      <p class="number"><small>Account number</small>{bank.accountNumber}<span>Copy <Icon name="copy" /></span></p>
+    </div>
+    <span class="pill">Payment done</span>
+  </div>
+  <div class="screen three" data-screen>
+    <p class="title">Jazakumu Llahu Khayran.</p>
+    <span class="pill">Close tab</span>
+    <span class="outline">Message us on WhatsApp <Icon name="chat" /></span>
+  </div>
+</div>
+
+<style>
+  .screens { display: grid; max-width: 440px; margin-inline: auto; }
+  .screen {
+    display: flex;
+    grid-area: 1 / 1;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 32px;
+    height: 510px;
+    padding: 20px clamp(18px, 9.8%, 43px);
+    border: 1px solid;
+    border-radius: 32px;
+    opacity: 0;
+    transition: opacity 0.5s;
+  }
+  .on { opacity: 1; }
+  .screen > * { transition: transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1); }
+  .screen:not(.on) > * { transform: translateY(18px); }
+  @media (prefers-reduced-motion: reduce) {
+    .screen, .screen > * { transition: none; }
+  }
+
+  .one { border-color: var(--pink); background: #fbe4f0; }
+  .two { border-color: var(--lemon); background: #eef5ef; }
+  .three { gap: 24px; border-color: #ffad0d; background: var(--cream); }
+
+  .name { color: var(--ink-green); font-size: 24px; font-weight: 600; letter-spacing: -0.05em; }
+  .box { width: 100%; background: #fff; }
+  .one .box { padding: 23px; border: 1px solid var(--line); border-radius: 17px; }
+  .one .box :global(.amounts) { font-size: 13.5px; line-height: 20px; }
+  .one .box :global(.amounts strong) { font-size: 33.7px; line-height: 40px; }
+  .one .box :global(.meta) { font-size: 11.8px; line-height: 17px; }
+
+  .two .box { border-radius: 20px; }
+  .two p { position: relative; padding: 20px; font-size: 16px; font-weight: 600; line-height: 24px; }
+  .two p + p { border-top: 1px solid var(--line); }
+  small { display: block; margin-bottom: 4px; color: var(--muted); font-size: 12px; font-weight: 500; line-height: 16px; }
+  .two .number { font-size: 24px; line-height: 40px; letter-spacing: 0.02em; }
+  .number span {
+    position: absolute;
+    right: 20px;
+    bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    height: 40px;
+    padding: 0 16px;
+    border: 1.5px solid var(--line);
+    border-radius: 99px;
+    color: var(--muted);
+    font-size: 14px;
+    letter-spacing: 0;
+  }
+
+  .three .title { max-width: 350px; text-align: center; }
+  .pill, .outline { border-radius: 99px; font-weight: 600; text-align: center; }
+  .pill { width: 100%; max-width: 350px; padding: 12px; font-size: 16px; }
+  .one .pill { max-width: 305px; padding: 9px; background: var(--ink); color: #fff; font-size: 13.5px; }
+  .two .pill { max-width: 300px; background: var(--lemon); color: var(--green); }
+  .three .pill { background: var(--green); color: #fff; }
+  .outline {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 20px;
+    border: 1.5px solid var(--line);
+    color: var(--muted);
+    font-size: 14px;
+  }
+  @media (max-width: 860px) {
+    .screen { height: 440px; }
+  }
+  @media (max-width: 380px) {
+    .two .number { font-size: 18px; }
+    .number span { right: 12px; padding-inline: 12px; }
+  }
+</style>

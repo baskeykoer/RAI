@@ -1,11 +1,16 @@
 ---
 import { campaign, naira } from '../data/site';
-interface Props { stacked?: boolean }
-const { stacked } = Astro.props;
+interface Props {
+  /** Put the goal under the amount instead of beside it. */
+  stacked?: boolean;
+  /** Leave out the count-up animation. */
+  still?: boolean;
+}
+const { stacked, still } = Astro.props;
 const percent = (campaign.raised / campaign.goal) * 100;
 ---
 
-<div class="progress" data-progress>
+<div class="progress" data-progress={still ? undefined : ''}>
   <p class:list={['amounts', { stacked }]}>
     <strong data-count={campaign.raised}>{naira(campaign.raised)}</strong>
     <span>raised of {naira(campaign.goal)} goal</span>

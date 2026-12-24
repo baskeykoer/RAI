@@ -7,10 +7,10 @@ import { routes } from '../data/site';
 const nav = [
   { label: 'About', href: routes.about },
   { label: 'Our Work', href: routes.work },
-  { label: 'Updates', href: routes.updates },
   { label: 'Get Involved', href: routes.involved },
 ];
 const path = Astro.url.pathname.replace(/\/?$/, '/');
+const home = path === routes.home;
 const current = (href: string) => (href === path ? 'page' : undefined);
 ---
 
@@ -19,7 +19,7 @@ const current = (href: string) => (href === path ? 'page' : undefined);
   <nav class="nav" aria-label="Main">
     {nav.map(({ label, href }) => <a href={href} aria-current={current(href)}>{label}</a>)}
   </nav>
-  <Button href={routes.campaign} size="small" icon="heart" class="support">Support RAI</Button>
+  <Button href={routes.campaign} variant={home ? 'quiet' : 'green'} size="small" icon="heart" class:list={['support', { home }]}>Support RAI</Button>
   <button class="toggle" type="button" data-menu-open aria-haspopup="dialog">
     <Icon name="menu" /><span class="sr">Open menu</span>
   </button>
@@ -46,7 +46,7 @@ const current = (href: string) => (href === path ? 'page' : undefined);
     height: 85px;
     padding-inline: max(80px, calc(50% - 640px));
     border-bottom: 1px solid #eee2d3;
-    background: #fff;
+    background: var(--page);
   }
   .logo { margin-right: auto; }
   .nav {
@@ -79,6 +79,9 @@ const current = (href: string) => (href === path ? 'page' : undefined);
   .nav a:hover::after,
   .nav a[aria-current]::after { transform: none; }
   .header :global(.support) { padding-inline: 20px; }
+  .header :global(.support:not(.home)) { color: var(--lemon); }
+  .header :global(.support.home) { height: 43px; padding-inline: 16px; }
+  .header :global(.support.home svg) { color: var(--lemon); }
 
   .toggle {
     display: none;

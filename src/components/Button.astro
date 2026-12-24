@@ -22,6 +22,7 @@ const attrs = href ? { href } : { type: 'button' as const, 'data-soon': soon };
 <Tag class:list={['button', variant, size, { full }, className]} {...attrs} {...rest as object}>
   <span><slot /></span>
   {icon && <Icon name={icon} size={size === 'large' ? 20 : 16} />}
+  {icon === 'copy' && <Icon name="check" size={16} />}
 </Tag>
 
 <style>
@@ -43,16 +44,23 @@ const attrs = href ? { href } : { type: 'button' as const, 'data-soon': soon };
   .button:active { transform: scale(0.97); }
   .button :global(svg) { transition: transform 0.25s; }
 
+  /* Copy buttons hold both icons and swap them once the text is copied (see main.ts) */
+  [data-copy] :global(svg:last-child) { display: none; }
+  [data-copy].copied { border-color: var(--green-bright); color: var(--green-bright); }
+  [data-copy].copied :global(svg) { display: none; }
+  [data-copy].copied :global(svg:last-child) { display: block; animation: pop 0.35s cubic-bezier(0.3, 1.6, 0.6, 1); }
+  @keyframes pop { from { transform: scale(0.3) rotate(-25deg); } }
+
   .medium { height: 48px; padding: 0 24px; }
   .small { height: 40px; padding: 0 16px; font-size: 14px; line-height: 20px; }
   .full { width: 100%; }
 
-  .green { background: var(--green); color: var(--lemon); }
+  .green { background: var(--green); color: #fff; }
   .lemon { background: var(--lemon); color: var(--green); }
   .pink { background: var(--pink); color: #fff; }
   .black { background: var(--ink); color: #fff; }
   .outline { border: 1px solid var(--green); background: transparent; color: var(--green); }
-  .quiet { border: 1.5px solid var(--line); background: #fff; color: var(--muted); }
+  .quiet { border: 1.5px solid var(--line); background: transparent; color: var(--muted); }
 
   @media (hover: hover) {
     .button:hover :global(svg) { transform: translateX(3px); }

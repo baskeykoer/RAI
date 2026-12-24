@@ -1,24 +1,23 @@
 ---
-/** Dark green band with the campaign card. The slot holds figures and buttons. */
+/** Dark green band with the campaign card. */
 import { Image } from 'astro:assets';
 import Pattern from './Pattern.astro';
-import hall from '../assets/images/packing-hall.jpg';
-import { campaign } from '../data/site';
-
-interface Props { eyebrow: string; heading: string }
-const { eyebrow, heading } = Astro.props;
+import Button from './Button.astro';
+import Progress from './Progress.astro';
+import flyer from '../assets/images/campaign-flyer.jpg';
+import { campaign, routes } from '../data/site';
 ---
 
-<section class="featured">
+<section class="featured striped">
   <Pattern />
   <div class="container">
     <div data-reveal-group>
-      <p class="eyebrow" data-reveal>{eyebrow}</p>
-      <h2 class="title" data-reveal>{heading}</h2>
+      <p class="eyebrow" data-reveal>Featured campaign</p>
+      <h2 class="title" data-reveal>Help us reach our Ramadan goal</h2>
     </div>
     <article data-reveal>
       <div class="photo">
-        <Image src={hall} alt="Volunteers packing sacks of rice and boxes of food in a bright hall" widths={[480, 800, 1200, 1536]} sizes="(max-width: 960px) 100vw, 940px" data-parallax />
+        <Image src={flyer} alt="RAI Ramadan Food Bank 2027 flyer with a green box of rice, oil and tins" widths={[480, 800, 1215]} sizes="(max-width: 860px) 100vw, 607px" />
       </div>
       <div class="info">
         <div>
@@ -26,8 +25,11 @@ const { eyebrow, heading } = Astro.props;
           <h3 class="title">{campaign.title}</h3>
           <p>{campaign.summary}</p>
         </div>
-        <slot />
-        <div class="actions"><slot name="actions" /></div>
+        <Progress />
+        <div class="actions">
+          <Button href={routes.campaign} variant="lemon">View details</Button>
+          <Button href={routes.donate}>Donate Now</Button>
+        </div>
       </div>
     </article>
   </div>
@@ -35,25 +37,27 @@ const { eyebrow, heading } = Astro.props;
 </section>
 
 <style>
-  .featured { background: var(--green-deep); }
+  .featured { --stripe: rgb(16 16 16 / 30%); background-color: var(--green-footer); }
   .container { padding-block: 100px; }
   .eyebrow { margin-bottom: 12px; color: var(--lemon); }
-  h2 { color: #fff; }
+  [data-reveal-group] { text-align: center; }
+  .info > div:first-child { min-height: 258px; }
+  h2 { color: #fff; font-size: 48px; }
   article {
     display: grid;
-    grid-template-columns: 700fr 498fr;
+    grid-template-columns: 607fr 591fr;
     min-height: 630px;
     margin-top: 64px;
     background: #fff;
   }
   .photo { position: relative; overflow: hidden; }
-  .photo img { position: absolute; width: 100%; height: 100%; object-fit: cover; }
+  .photo img { position: absolute; width: 100%; height: 100%; object-fit: cover; object-position: top; }
   .info {
     display: flex;
     flex-direction: column;
     justify-content: center;
     gap: 60px;
-    padding: 48px;
+    padding: 48px 70px;
   }
   .tag { padding-inline: 12px; }
   h3 { margin-block: 12px; text-wrap: wrap; }
@@ -69,8 +73,10 @@ const { eyebrow, heading } = Astro.props;
   }
   @media (max-width: 860px) {
     .container { padding-block: 64px; }
+    h2 { font-size: 34px; }
     article { grid-template-columns: 1fr; margin-top: 32px; }
-    .photo { height: 300px; }
+    .photo { height: auto; aspect-ratio: 607 / 628; max-height: 520px; }
     .info { padding: 28px 20px; gap: 32px; }
+    .info > div:first-child { min-height: 0; }
   }
 </style>

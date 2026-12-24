@@ -1,4 +1,6 @@
+import { startCarousels } from './carousel';
 import { startMotion } from './motion';
+import { startSteps } from './steps';
 
 declare global {
   interface Window { raiReady?: boolean }
@@ -33,10 +35,16 @@ async function copy(text: string, done: string) {
 
 document.querySelectorAll<HTMLElement>('[data-copy]').forEach((el) => {
   const label = el.querySelector('span')!;
+  let reset: number;
   el.addEventListener('click', async () => {
     if (!(await copy(el.dataset.copy!, 'Account number copied.'))) return;
     label.textContent = 'Copied';
-    setTimeout(() => (label.textContent = 'Copy'), 2000);
+    el.classList.add('copied');
+    clearTimeout(reset);
+    reset = window.setTimeout(() => {
+      label.textContent = 'Copy';
+      el.classList.remove('copied');
+    }, 2500);
   });
 });
 
@@ -61,10 +69,7 @@ document.querySelector('[data-menu-open]')?.addEventListener('click', () => menu
 document.querySelector('[data-menu-close]')?.addEventListener('click', () => menu?.close());
 menu?.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => menu.close()));
 
-/* Swipeable strips open centred, as in the design */
-document.querySelectorAll<HTMLElement>('.strip').forEach((strip) => {
-  strip.scrollLeft = (strip.scrollWidth - strip.clientWidth) / 2;
-});
-
+startCarousels();
+startSteps();
 startMotion();
 window.raiReady = true;

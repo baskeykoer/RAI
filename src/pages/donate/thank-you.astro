@@ -1,21 +1,51 @@
 ---
 import DonateStep from '../../layouts/DonateStep.astro';
 import Button from '../../components/Button.astro';
-import { routes } from '../../data/site';
+import Confetti from '../../components/Confetti.astro';
+import Thumb from '../../assets/svg/thumbs-up.svg';
+import { routes, whatsappLink } from '../../data/site';
+
+const whatsapp = whatsappLink('Assalamu alaykum, I have a question about my transfer to the Ramadan Food Bank.');
 ---
 
-<DonateStep title="Jazakumu Llahu Khayran">
+<DonateStep title="Jazakumu Llahu Khayrah">
   <div class="thanks">
-    <h1 class="title">Jazakumu Llahu Khayran.</h1>
-    <p>Copy the details below into your banking app. Every contribution goes to the Ramadan Food Bank.</p>
+    <Confetti />
+    <div class="thumb" data-thumb><Thumb aria-hidden="true" /></div>
+    <h1 class="title">Jazakumu Llahu Khayrah</h1>
+    <p>Thank you for your donation. Your generosity helps provide food to families this Ramadan.</p>
   </div>
   <Button href={routes.campaign} full>Close tab</Button>
+  <div class="help">
+    <p>Questions, or want to share proof of transfer? Message the team.</p>
+    <Button href={whatsapp} soon="Our WhatsApp number is coming soon." variant="quiet" size="small" icon="chat">Message us on WhatsApp</Button>
+  </div>
 </DonateStep>
 
 <style>
-  .thanks { margin-top: 92px; text-align: center; }
+  .thanks, .thanks ~ :global(*) { width: 100%; max-width: 468px; margin-inline: auto; }
+  .thanks { position: relative; margin-top: 92px; text-align: center; }
+  .thanks > :global(.confetti) {
+    position: absolute;
+    top: -74px;
+    left: 50%;
+    width: 850px;
+    height: auto;
+    overflow: visible;
+    pointer-events: none;
+    translate: -50%;
+  }
+  .thumb { width: 188px; margin: 0 auto 24px; }
+  .title, p { position: relative; }
   p { margin-top: 8px; color: var(--muted-green); font-size: 16px; line-height: 24px; }
+  .help { display: grid; justify-items: center; gap: 12px; text-align: center; }
+  .help p { margin: 0; font-size: 14px; line-height: 20px; }
   @media (max-width: 860px) {
-    .thanks { margin-top: 48px; }
+    .thanks { margin-top: 56px; }
+    .thanks > :global(.confetti) { top: -40px; width: 640px; }
+  }
+  @media (max-width: 720px) {
+    .thanks > :global(.confetti) { width: 500px; }
+    .thumb { width: 160px; }
   }
 </style>
