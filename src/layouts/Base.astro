@@ -17,7 +17,7 @@ interface Props {
 const { title, description = site.description, image = link(share.flyer), bare = false } = Astro.props;
 // Apps need the full address of the picture, so set SITE_URL when building for the live site
 const picture = Astro.site ? new URL(image, Astro.site).href : image;
-const fullTitle = `${title} | ${site.name}`;
+const fullTitle = title === site.name ? title : `${title} | ${site.name}`;
 ---
 
 <!doctype html>
@@ -25,7 +25,9 @@ const fullTitle = `${title} | ${site.name}`;
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>{fullTitle}</title>
+    <title>{`${site.tabName} | ${title}`}</title>
+    <meta name="application-name" content={site.tabName} />
+    <meta name="apple-mobile-web-app-title" content={site.tabName} />
     <meta name="description" content={description} />
     <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={description} />

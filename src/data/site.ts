@@ -7,6 +7,8 @@
  */
 
 export const site = {
+  /** Shown first in the browser tab and under a saved home screen icon. */
+  tabName: 'RAI-2027',
   name: 'Rawdatul Akhawat Initiative',
   description:
     'A Deen-centred sisterhood creating a safe space for sisters to learn, grow together, strengthen their relationship with Allah and serve with purpose.',
